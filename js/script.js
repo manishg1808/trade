@@ -7,32 +7,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const courseDropdown = document.getElementById("courseDropdown");
   const dropdownTrigger = courseDropdown?.querySelector(".dropdown-trigger");
 
-  // Split entire hero heading into individual animated letter spans
+  // Split entire hero heading into word + repel-wrapper + animated letter spans
   if (heroTitle) {
     let charIndex = 0;
 
     function wrapTextNode(node, container) {
       const text = node.textContent.replace(/\s+/g, " ");
-      [...text].forEach((ch) => {
-        if (ch === " ") {
+      const words = text.split(" ");
+      words.forEach((word, wi) => {
+        if (word.length > 0) {
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "tr-word";
+          wordSpan.setAttribute("aria-hidden", "true");
+
+          [...word].forEach((ch) => {
+            const repelSpan = document.createElement("span");
+            repelSpan.className = "tr-letter";
+
+            const charSpan = document.createElement("span");
+            charSpan.className = "char";
+            charSpan.style.setProperty("--char-index", charIndex++);
+            charSpan.textContent = ch;
+
+            repelSpan.appendChild(charSpan);
+            wordSpan.appendChild(repelSpan);
+          });
+
+          container.appendChild(wordSpan);
+        }
+
+        if (wi < words.length - 1) {
           const space = document.createElement("span");
           space.className = "char char-space";
           space.style.setProperty("--char-index", charIndex++);
           space.innerHTML = "&nbsp;";
           container.appendChild(space);
-        } else {
-          const span = document.createElement("span");
-          span.className = "char";
-          span.style.setProperty("--char-index", charIndex++);
-          span.setAttribute("aria-hidden", "true");
-          span.textContent = ch;
-          container.appendChild(span);
         }
       });
     }
 
     const originalText = heroTitle.textContent.replace(/\s+/g, " ").trim();
     heroTitle.setAttribute("aria-label", originalText);
+    heroTitle.setAttribute("data-tr-field", "");
 
     const nodes = Array.from(heroTitle.childNodes);
     heroTitle.textContent = "";
