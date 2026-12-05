@@ -273,7 +273,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const scrollFraction = Math.min(1, Math.max(0, scrollY / docHeight));
     const offset = RING_CIRCUMFERENCE - scrollFraction * RING_CIRCUMFERENCE;
     scrollRingProgress.style.strokeDashoffset = offset.toFixed(2);
-    scrollTopBtn.classList.toggle("is-visible", scrollY > 280);
+    const showScrollTop = scrollY > 280;
+    scrollTopBtn.classList.toggle("is-visible", showScrollTop);
+    document.body.classList.toggle("has-scroll-top", showScrollTop);
   };
 
   if (scrollTopBtn) {
@@ -285,23 +287,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Footer Giant Watermark Hover Spotlight
-  const footerWatermark = document.getElementById("footerMegaWatermark");
-  const footerWatermarkWrap = footerWatermark?.querySelector(".footer-mega-wrap");
-  if (footerWatermark && footerWatermarkWrap) {
-    footerWatermark.addEventListener("pointermove", (e) => {
-      const rect = footerWatermarkWrap.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      footerWatermark.style.setProperty("--wm-x", `${x.toFixed(1)}px`);
-      footerWatermark.style.setProperty("--wm-y", `${y.toFixed(1)}px`);
-      footerWatermark.classList.add("is-hovered");
-    });
+  // Floating Dark Mode ON / OFF Toggle
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  const applyTheme = (isDark) => {
+    document.body.classList.toggle("dark-mode", isDark);
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      themeToggleBtn.setAttribute("title", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+    }
+  };
 
-    footerWatermark.addEventListener("pointerleave", () => {
-      footerWatermark.classList.remove("is-hovered");
+  try {
+    if (localStorage.getItem("ta_theme") === "dark") {
+      applyTheme(true);
+    }
+  } catch { }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const nextDark = !document.body.classList.contains("dark-mode");
+      applyTheme(nextDark);
+      try {
+        localStorage.setItem("ta_theme", nextDark ? "dark" : "light");
+      } catch { }
     });
   }
+
+  // Giant Brand Watermark Hover Spotlight (Footer + Classroom Batches Showcase)
+  document.querySelectorAll(".footer-mega-watermark").forEach((wm) => {
+    const wmWrap = wm.querySelector(".footer-mega-wrap");
+    if (!wmWrap) return;
+
+    wm.addEventListener("pointermove", (e) => {
+      const rect = wmWrap.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      wm.style.setProperty("--wm-x", `${x.toFixed(1)}px`);
+      wm.style.setProperty("--wm-y", `${y.toFixed(1)}px`);
+      wm.classList.add("is-hovered");
+    });
+
+    wm.addEventListener("pointerleave", () => {
+      wm.classList.remove("is-hovered");
+    });
+  });
 
   // Classroom Batches 16:9 Showcase Scroll Width Expansion (70% -> 90% on scroll)
   const classroomCard = document.getElementById("classroomShowcaseCard");
