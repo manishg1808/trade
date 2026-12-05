@@ -98,14 +98,17 @@ document.addEventListener("DOMContentLoaded", () => {
     startWordAnimation();
   }
 
-  // Show navbar background only after scrolling
+  // Show glass navbar background after 90% of hero banner is scrolled
+  const heroSection = document.querySelector(".hero-section");
   function handleHeaderScroll() {
     if (!siteHeader) return;
-    siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+    const threshold = heroSection ? heroSection.offsetHeight * 0.9 : 500;
+    siteHeader.classList.toggle("scrolled", window.scrollY >= threshold);
   }
 
   handleHeaderScroll();
   window.addEventListener("scroll", handleHeaderScroll, { passive: true });
+  window.addEventListener("resize", handleHeaderScroll, { passive: true });
 
   // Toggle mobile navigation drawer
   if (menuToggle && mainNav) {
@@ -116,27 +119,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Toggle COURSE dropdown
+  // Toggle COURSE dropdown (mobile drawer only; desktop uses Originkit Pixel Swarm Dropdown)
   if (courseDropdown && dropdownTrigger) {
     dropdownTrigger.addEventListener("click", (event) => {
+      if (window.innerWidth > 900) return;
       event.stopPropagation();
       const isOpen = courseDropdown.classList.toggle("open");
       dropdownTrigger.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    // Open on hover for desktop viewports
-    courseDropdown.addEventListener("mouseenter", () => {
-      if (window.innerWidth > 900) {
-        courseDropdown.classList.add("open");
-        dropdownTrigger.setAttribute("aria-expanded", "true");
-      }
-    });
-
-    courseDropdown.addEventListener("mouseleave", () => {
-      if (window.innerWidth > 900) {
-        courseDropdown.classList.remove("open");
-        dropdownTrigger.setAttribute("aria-expanded", "false");
-      }
     });
   }
 
@@ -144,7 +133,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (event) => {
     if (courseDropdown && !courseDropdown.contains(event.target)) {
       courseDropdown.classList.remove("open");
-      dropdownTrigger?.setAttribute("aria-expanded", "false");
+      if (window.innerWidth <= 900) {
+        dropdownTrigger?.setAttribute("aria-expanded", "false");
+      }
     }
 
     if (
@@ -176,85 +167,43 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Infinite sequential background playlist: 3 videos -> 2 images -> repeat
-  const heroBgVideo = document.getElementById("heroBgVideo");
-  const heroBgImage = document.getElementById("heroBgImage");
+  // Infinite 2-banner-video crossfade loop for hero background
+  const heroVideoA = document.getElementById("heroBgVideoA");
+  const heroVideoB = document.getElementById("heroBgVideoB");
+  if (heroVideoA && heroVideoB) {
+    const heroClips = [heroVideoA, heroVideoB];
+    let activeClipIdx = 0;
 
-  if (heroBgVideo && heroBgImage) {
-    const bgPlaylist = [
-      { type: "video", src: "video/13b13b24fa57e21b61524cfda2f613fb_720w.mp4" },
-      { type: "video", src: "video/9ce92bd1b63adb9e1d1c5799212ca62e_720w.mp4" },
-      { type: "video", src: "video/c1b9d3ecd39aa1c38b05b0ee0fbcab34_720w.mp4" },
-      { type: "image", src: "img/trading-bg.jpg", duration: 4500 },
-      { type: "image", src: "img/1.jpg", duration: 4500 }
-    ];
-
-    let currentIndex = 0;
-    let imageTimer = null;
-
-    function playNextItem() {
-      currentIndex = (currentIndex + 1) % bgPlaylist.length;
-      showPlaylistItem(currentIndex);
-    }
-
-    function showPlaylistItem(index) {
-      if (imageTimer) {
-        clearTimeout(imageTimer);
-        imageTimer = null;
+    const activateClip = (idx) => {
+      activeClipIdx = idx;
+      const current = heroClips[idx];
+      const other = heroClips[(idx + 1) % 2];
+      current.currentTime = 0;
+      const playPromise = current.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => { });
       }
-
-      const item = bgPlaylist[index];
-      if (item.type === "video") {
-        heroBgImage.classList.remove("is-active");
-        heroBgVideo.classList.remove("is-hidden");
-        heroBgVideo.src = item.src;
-        heroBgVideo.load();
-        const playPromise = heroBgVideo.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
+      current.classList.add("is-active");
+      other.classList.remove("is-active");
+      setTimeout(() => {
+        if (heroClips[activeClipIdx] !== other) {
+          other.pause();
+          other.currentTime = 0;
         }
-      } else {
-        heroBgVideo.pause();
-        heroBgVideo.classList.add("is-hidden");
-        heroBgImage.src = item.src;
-        heroBgImage.classList.add("is-active");
-        imageTimer = setTimeout(playNextItem, item.duration || 4500);
-      }
-    }
+      }, 850);
+    };
 
-    heroBgVideo.addEventListener("ended", playNextItem);
-    heroBgVideo.addEventListener("error", playNextItem);
+    const advanceHeroClip = (fromIdx) => {
+      if (fromIdx !== activeClipIdx) return;
+      activateClip((fromIdx + 1) % 2);
+    };
 
-    showPlaylistItem(0);
-  }
+    heroVideoA.addEventListener("ended", () => advanceHeroClip(0));
+    heroVideoB.addEventListener("ended", () => advanceHeroClip(1));
+    heroVideoA.addEventListener("error", () => advanceHeroClip(0));
+    heroVideoB.addEventListener("error", () => advanceHeroClip(1));
 
-  // Inside the Arcade inline video play toggle
-  const arcadeVideoWrap = document.getElementById("arcadeVideoWrap");
-  const arcadeVideo = document.getElementById("arcadeVideo");
-  const arcadePlayBtn = document.getElementById("arcadePlayBtn");
-  const arcadeExploreLink = document.getElementById("arcadeExploreLink");
-
-  function toggleArcadeVideo() {
-    if (!arcadeVideo || !arcadeVideoWrap) return;
-    if (arcadeVideo.paused) {
-      arcadeVideo.controls = true;
-      arcadeVideo.play().catch(() => {});
-      arcadeVideoWrap.classList.add("is-playing");
-    } else {
-      arcadeVideo.pause();
-      arcadeVideoWrap.classList.remove("is-playing");
-    }
-  }
-
-  if (arcadePlayBtn) {
-    arcadePlayBtn.addEventListener("click", toggleArcadeVideo);
-  }
-
-  if (arcadeExploreLink) {
-    arcadeExploreLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      toggleArcadeVideo();
-    });
+    activateClip(0);
   }
 
   // FAQ Accordion
@@ -301,5 +250,94 @@ document.addEventListener("DOMContentLoaded", () => {
       formStatus.textContent = `Thank you, ${name}! Your enquiry has been received. Our team will reach out shortly.`;
       enquiryForm.reset();
     });
+  }
+
+  // Dynamic Copyright Year
+  const footerYear = document.getElementById("footerYear");
+  if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+  }
+
+  // Ensure body has zero leftover margin when using native CSS sticky-reveal footer
+  document.body.style.marginBottom = "0px";
+
+  // Floating Scroll-to-Top Button with Circular SVG Progress Ring
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  const scrollRingProgress = document.getElementById("scrollRingProgress");
+  const RING_CIRCUMFERENCE = 138.2;
+
+  const updateScrollProgress = () => {
+    if (!scrollTopBtn || !scrollRingProgress) return;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollFraction = Math.min(1, Math.max(0, scrollY / docHeight));
+    const offset = RING_CIRCUMFERENCE - scrollFraction * RING_CIRCUMFERENCE;
+    scrollRingProgress.style.strokeDashoffset = offset.toFixed(2);
+    scrollTopBtn.classList.toggle("is-visible", scrollY > 280);
+  };
+
+  if (scrollTopBtn) {
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Footer Giant Watermark Hover Spotlight
+  const footerWatermark = document.getElementById("footerMegaWatermark");
+  const footerWatermarkWrap = footerWatermark?.querySelector(".footer-mega-wrap");
+  if (footerWatermark && footerWatermarkWrap) {
+    footerWatermark.addEventListener("pointermove", (e) => {
+      const rect = footerWatermarkWrap.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      footerWatermark.style.setProperty("--wm-x", `${x.toFixed(1)}px`);
+      footerWatermark.style.setProperty("--wm-y", `${y.toFixed(1)}px`);
+      footerWatermark.classList.add("is-hovered");
+    });
+
+    footerWatermark.addEventListener("pointerleave", () => {
+      footerWatermark.classList.remove("is-hovered");
+    });
+  }
+
+  // Classroom Batches 16:9 Showcase Scroll Width Expansion (70% -> 90% on scroll)
+  const classroomCard = document.getElementById("classroomShowcaseCard");
+  if (classroomCard) {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let widthTicking = false;
+
+    const updateClassroomWidth = () => {
+      widthTicking = false;
+      if (reducedMotion || window.innerWidth <= 768) {
+        classroomCard.style.width = "90%";
+        classroomCard.classList.add("is-inview");
+        return;
+      }
+
+      const rect = classroomCard.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startTop = vh * 0.92;
+      const endTop = vh * 0.32;
+      const raw = (startTop - rect.top) / Math.max(1, startTop - endTop);
+      const t = Math.min(1, Math.max(0, raw));
+      const eased = 1 - Math.pow(1 - t, 2);
+      const targetWidth = 70 + 20 * eased;
+      classroomCard.style.width = `${targetWidth.toFixed(2)}%`;
+      classroomCard.classList.toggle("is-inview", t >= 0.95);
+    };
+
+    const scheduleWidthUpdate = () => {
+      if (!widthTicking) {
+        widthTicking = true;
+        requestAnimationFrame(updateClassroomWidth);
+      }
+    };
+
+    updateClassroomWidth();
+    window.addEventListener("scroll", scheduleWidthUpdate, { passive: true });
+    window.addEventListener("resize", scheduleWidthUpdate);
   }
 });

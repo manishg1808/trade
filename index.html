@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/style.css?v=34" />
 </head>
 
 <body>
@@ -55,6 +55,9 @@
             <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
               COURSE <span class="caret" aria-hidden="true">&#9662;</span>
             </button>
+            <div class="course-swarm-wrap" id="courseSwarmWrap" aria-hidden="true">
+              <canvas id="courseSwarmCanvas" class="course-swarm-canvas"></canvas>
+            </div>
             <ul class="dropdown-menu" role="menu">
               <li role="none">
                 <a href="#course-technical" class="dropdown-link" role="menuitem">Technical Analysis</a>
@@ -94,12 +97,14 @@
 
   <main>
     <section class="hero-section" id="home">
-      <!-- Full-Width Background Video & Image Playlist -->
+      <!-- Full-Width Dual-Video Background Banner -->
       <div class="hero-bg" aria-hidden="true">
-        <video id="heroBgVideo" class="hero-video" autoplay muted playsinline preload="auto">
-          <source src="video/13b13b24fa57e21b61524cfda2f613fb_720w.mp4" type="video/mp4" />
+        <video id="heroBgVideoA" class="hero-video is-active" autoplay muted playsinline preload="auto">
+          <source src="video/website_banner_cinematic.mp4" type="video/mp4" />
         </video>
-        <img id="heroBgImage" class="hero-bg-image" src="img/trading-bg.jpg" alt="" />
+        <video id="heroBgVideoB" class="hero-video" muted playsinline preload="auto">
+          <source src="video/website_banner_fullwidth_16x9.mp4" type="video/mp4" />
+        </video>
         <div class="hero-overlay"></div>
       </div>
 
@@ -479,6 +484,29 @@
 
       <section class="discover-section" id="discover">
         <div class="discover-container">
+          <div class="discover-visual">
+            <div class="discover-card">
+              <div class="discover-image-wrap">
+                <img src="img/trading-bg.jpg" alt="TradingArcade Surat classroom and market charts"
+                  class="discover-image" />
+              </div>
+              <div class="discover-card-footer">
+                <div class="discover-stat">
+                  <span class="stat-label">Headquarters</span>
+                  <span class="stat-value">Surat, Gujarat</span>
+                </div>
+                <div class="discover-stat">
+                  <span class="stat-label">Branches</span>
+                  <span class="stat-value">Vesu &amp; Adajan</span>
+                </div>
+                <div class="discover-stat">
+                  <span class="stat-label">Focus</span>
+                  <span class="stat-value">Stocks &amp; Forex</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="discover-content">
             <div class="section-label">
               <span class="label-dot" aria-hidden="true"></span>
@@ -544,25 +572,190 @@
               <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
+        </div>
+      </section>
 
-          <div class="discover-visual">
-            <div class="discover-card">
-              <div class="discover-image-wrap">
-                <img src="img/trading-bg.jpg" alt="TradingArcade Surat classroom and market charts"
-                  class="discover-image" />
+      <section class="classroom-showcase-section" id="classroom-batches" aria-label="TradingArcade Classroom Batches">
+        <div class="classroom-showcase-container">
+          <div class="classroom-showcase-card" id="classroomShowcaseCard">
+            <video class="classroom-showcase-video" autoplay muted loop playsinline preload="auto">
+              <source src="video/website_banner_fullwidth_16x9.mp4" type="video/mp4" />
+            </video>
+            <div class="classroom-showcase-scrim" aria-hidden="true"></div>
+            <div class="classroom-showcase-overlay">
+              <span class="classroom-showcase-eyebrow">OFFLINE &amp; LIVE ACADEMY</span>
+              <h2 class="classroom-banner-title">Classroom batches</h2>
+              <a href="#contact" class="classroom-showcase-pill">
+                <span>Join Next Batch &middot; Surat &amp; Online</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topics-section" id="curriculum">
+        <div class="topics-container">
+          <div class="topics-hero-layout">
+            <!-- Left Content (Chart Academy Hero Split, adapted to TradingArcade) -->
+            <div class="topics-hero-content">
+              <div class="section-label">
+                <span class="label-dot" aria-hidden="true"></span>
+                <span>Build a well-rounded perspective</span>
               </div>
-              <div class="discover-card-footer">
-                <div class="discover-stat">
-                  <span class="stat-label">Headquarters</span>
-                  <span class="stat-value">Surat, Gujarat</span>
+
+              <h2 class="topics-title">
+                Understand the market. <span class="highlight">Not just the chart.</span>
+              </h2>
+
+              <p class="topics-hero-desc">
+                Every disciplined decision blends technical structure, risk protection, and live market context. Our
+                curriculum brings together the complete skill set traders rely on in real sessions.
+              </p>
+
+              <p class="topics-hero-desc">
+                8 structured pillars taught step-by-step by TradingArcade mentors &mdash; from Market Fundamentals and
+                Technical Analysis to Derivatives, Psychology, and AI-Powered Market Tools.
+              </p>
+
+              <div class="topics-hero-actions">
+                <a href="#courses" class="btn-topics-primary">
+                  <span>Explore Curriculum</span>
+                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right 2-Column Vertical Staggered Showcase -->
+            <div class="topics-marquee-stage" aria-label="TradingArcade curriculum highlights">
+              <div class="topics-marquee-grid">
+                <div class="topics-marquee-col is-up">
+                  <div class="topics-marquee-track">
+                    <article class="perspective-photo-card">
+                      <img src="img/trading-bg.jpg" alt="Financial Market Fundamentals" class="perspective-photo"
+                        loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">01</span>
+                        <h3 class="perspective-photo-title">Financial Market Fundamentals</h3>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card">
+                      <img src="img/program-2.jpg" alt="Technical Analysis" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">02</span>
+                        <h3 class="perspective-photo-title">Technical Analysis</h3>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card">
+                      <img src="img/topic-fundamental-analysis.jpg" alt="Fundamental Analysis" class="perspective-photo"
+                        loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">03</span>
+                        <h3 class="perspective-photo-title">Fundamental Analysis</h3>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card">
+                      <img src="img/topic-derivatives.jpg" alt="Derivatives" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">04</span>
+                        <h3 class="perspective-photo-title">Derivatives</h3>
+                      </div>
+                    </article>
+                    <!-- Seamless Loop Duplicate -->
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/trading-bg.jpg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">01</span>
+                        <div class="perspective-photo-title">Financial Market Fundamentals</div>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/program-2.jpg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">02</span>
+                        <div class="perspective-photo-title">Technical Analysis</div>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/topic-fundamental-analysis.jpg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">03</span>
+                        <div class="perspective-photo-title">Fundamental Analysis</div>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/topic-derivatives.jpg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">04</span>
+                        <div class="perspective-photo-title">Derivatives</div>
+                      </div>
+                    </article>
+                  </div>
                 </div>
-                <div class="discover-stat">
-                  <span class="stat-label">Branches</span>
-                  <span class="stat-value">Vesu &amp; Adajan</span>
-                </div>
-                <div class="discover-stat">
-                  <span class="stat-label">Focus</span>
-                  <span class="stat-value">Stocks &amp; Forex</span>
+
+                <div class="topics-marquee-col is-down">
+                  <div class="topics-marquee-track">
+                    <article class="perspective-photo-card">
+                      <img src="img/program-4.jpg" alt="Swing Trading" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">05</span>
+                        <h3 class="perspective-photo-title">Swing Trading</h3>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card">
+                      <img src="img/topic-risk-management.jpg" alt="Risk Management" class="perspective-photo"
+                        loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">06</span>
+                        <h3 class="perspective-photo-title">Risk Management</h3>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card">
+                      <img src="img/topic-trading-psychology.svg" alt="Trading Psychology" class="perspective-photo"
+                        loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">07</span>
+                        <h3 class="perspective-photo-title">Trading Psychology</h3>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card">
+                      <img src="img/topic-ai-tools.svg" alt="AI-Powered Market Tools" class="perspective-photo"
+                        loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">08</span>
+                        <h3 class="perspective-photo-title">AI-Powered Market Tools</h3>
+                      </div>
+                    </article>
+                    <!-- Seamless Loop Duplicate -->
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/program-4.jpg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">05</span>
+                        <div class="perspective-photo-title">Swing Trading</div>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/topic-risk-management.jpg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">06</span>
+                        <div class="perspective-photo-title">Risk Management</div>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/topic-trading-psychology.svg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">07</span>
+                        <div class="perspective-photo-title">Trading Psychology</div>
+                      </div>
+                    </article>
+                    <article class="perspective-photo-card" aria-hidden="true">
+                      <img src="img/topic-ai-tools.svg" alt="" class="perspective-photo" loading="lazy" />
+                      <div class="perspective-photo-overlay">
+                        <span class="perspective-photo-num">08</span>
+                        <div class="perspective-photo-title">AI-Powered Market Tools</div>
+                      </div>
+                    </article>
+                  </div>
                 </div>
               </div>
             </div>
@@ -655,147 +848,6 @@
         </div>
       </section>
 
-      <section class="topics-section" id="curriculum">
-        <div class="topics-container">
-          <div class="topics-header">
-            <div class="section-label">
-              <span class="label-dot" aria-hidden="true"></span>
-              <span>Build a well-rounded perspective</span>
-            </div>
-
-            <h2 class="topics-title">
-              Understand the market. <span class="highlight">Not just the chart.</span>
-            </h2>
-          </div>
-
-          <div class="topics-grid">
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 21h18"></path>
-                    <path d="M5 21V7l7-4 7 4v14"></path>
-                    <path d="M9 21v-6h6v6"></path>
-                  </svg>
-                </span>
-                <span class="topic-num">01</span>
-              </div>
-              <h3 class="topic-name">Financial Market Fundamentals</h3>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 3v18h18"></path>
-                    <path d="m7 15 4-4 4 3 5-7"></path>
-                  </svg>
-                </span>
-                <span class="topic-num">02</span>
-              </div>
-              <h3 class="topic-name">Technical Analysis</h3>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="8" y1="13" x2="16" y2="13"></line>
-                    <line x1="8" y1="17" x2="13" y2="17"></line>
-                  </svg>
-                </span>
-                <span class="topic-num">03</span>
-              </div>
-              <h3 class="topic-name">Fundamental Analysis</h3>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 3v18"></path>
-                    <path d="M3 12h18"></path>
-                  </svg>
-                </span>
-                <span class="topic-num">04</span>
-              </div>
-              <h3 class="topic-name">Derivatives</h3>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                  </svg>
-                </span>
-                <span class="topic-num">05</span>
-              </div>
-              <h3 class="topic-name">Swing Trading</h3>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg>
-                </span>
-                <span class="topic-num">06</span>
-              </div>
-              <h3 class="topic-name">Risk Management</h3>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.3 4.7 3.3 6l.7 3h6l.7-3c2-1.3 3.3-3.5 3.3-6a7 7 0 0 0-7-7z">
-                    </path>
-                    <line x1="9" y1="21" x2="15" y2="21"></line>
-                  </svg>
-                </span>
-                <span class="topic-num">07</span>
-              </div>
-              <h3 class="topic-name">Trading Psychology</h3>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-top">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                    <rect x="9" y="9" width="6" height="6"></rect>
-                    <line x1="9" y1="1" x2="9" y2="4"></line>
-                    <line x1="15" y1="1" x2="15" y2="4"></line>
-                    <line x1="9" y1="20" x2="9" y2="23"></line>
-                    <line x1="15" y1="20" x2="15" y2="23"></line>
-                    <line x1="20" y1="9" x2="23" y2="9"></line>
-                    <line x1="20" y1="14" x2="23" y2="14"></line>
-                    <line x1="1" y1="9" x2="4" y2="9"></line>
-                    <line x1="1" y1="14" x2="4" y2="14"></line>
-                  </svg>
-                </span>
-                <span class="topic-num">08</span>
-              </div>
-              <h3 class="topic-name">AI-Powered Market Tools</h3>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section class="arcade-section" id="inside-arcade">
         <div class="arcade-container">
           <div class="arcade-header">
@@ -811,72 +863,34 @@
             </p>
           </div>
 
-          <div class="arcade-grid">
-            <!-- Card 1 -->
-            <article class="arcade-card">
-              <div class="arcade-media">
-                <img src="img/1.jpg" alt="Inside TradingArcade classroom" class="arcade-img" />
-                <span class="arcade-badge">CLASSROOM</span>
-              </div>
-              <div class="arcade-body">
-                <h3 class="arcade-card-title">Inside TradingArcade</h3>
-                <p class="arcade-card-desc">
-                  The TradingArcade learning environment, from our existing website.
-                </p>
-                <a href="https://tradingarcade.in/about-us/" target="_blank" rel="noopener noreferrer"
-                  class="arcade-link">
-                  <span>Discover the academy</span>
-                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-            </article>
+          <div class="arcade-mirror-stage" id="arcadeMirrorRoot" tabindex="0"
+            aria-label="Inside the Arcade mirror flip carousel"></div>
 
-            <!-- Card 2 -->
-            <article class="arcade-card">
-              <div class="arcade-media">
-                <img src="img/trading-bg.jpg" alt="Practical learning together" class="arcade-img" />
-                <span class="arcade-badge">CLASSROOM</span>
-              </div>
-              <div class="arcade-body">
-                <h3 class="arcade-card-title">Practical learning, together</h3>
-                <p class="arcade-card-desc">
-                  A glimpse into the classroom experience.
-                </p>
-                <a href="#contact" class="arcade-link">
-                  <span>Meet the community</span>
-                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Card 3 -->
-            <article class="arcade-card">
-              <div class="arcade-media arcade-video-wrap" id="arcadeVideoWrap">
-                <video id="arcadeVideo" class="arcade-video" playsinline preload="metadata" poster="img/trading-bg.jpg">
-                  <source src="video/13b13b24fa57e21b61524cfda2f613fb_720w.mp4" type="video/mp4" />
-                </video>
-                <div class="arcade-video-grid" aria-hidden="true"></div>
-                <span class="arcade-badge">VIDEOS</span>
-                <button type="button" class="arcade-play-btn" id="arcadePlayBtn" aria-label="Play client video">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                    <polygon points="7 4 20 12 7 20 7 4"></polygon>
-                  </svg>
-                </button>
-              </div>
-              <div class="arcade-body">
-                <h3 class="arcade-card-title">Client video &middot; IMG_3720.mov</h3>
-                <p class="arcade-card-desc">
-                  Client-supplied video. Topic, speaker, and duration await confirmation.
-                </p>
-                <a href="#inside-arcade" class="arcade-link" id="arcadeExploreLink">
-                  <span>Explore media</span>
-                  <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
-            </article>
+          <div class="arcade-mirror-caption" id="arcadeMirrorCaption">
+            <div class="arcade-caption-left">
+              <span class="arcade-caption-badge" data-mfc-badge>CLASSROOM</span>
+              <h3 class="arcade-caption-title" data-mfc-title>Inside TradingArcade</h3>
+              <p class="arcade-caption-desc" data-mfc-desc>
+                The TradingArcade learning environment, from our existing website.
+              </p>
+            </div>
+            <a href="https://tradingarcade.in/about-us/" target="_blank" rel="noopener noreferrer" class="btn-discover"
+              data-mfc-link>
+              <span>Discover the academy</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
       </section>
+
+      <div class="arcade-video-modal" id="arcadeVideoModal" role="dialog" aria-modal="true"
+        aria-label="Client video player">
+        <div class="arcade-modal-inner">
+          <button type="button" class="arcade-modal-close" id="arcadeModalClose"
+            aria-label="Close video">&times;</button>
+          <video id="arcadeModalVideo" class="arcade-modal-video" controls playsinline></video>
+        </div>
+      </div>
 
       <section class="team-section" id="team">
         <div class="team-container">
@@ -1207,72 +1221,464 @@
         </div>
       </section>
     </div>
+
+    <!-- Overlapping White Curved 50/50 Split CTA Section (Above Sticky Reveal Footer) -->
+    <div class="cta-wrapper">
+      <section class="cta-white-card" id="start-today" aria-label="Start learning with TradingArcade">
+        <div class="cta-split-grid">
+          <!-- Left Half (50%): Reference 1 Spotlight CTA in Website Palette -->
+          <div class="cta-half cta-half-left">
+            <div class="cta-half-beam" aria-hidden="true"></div>
+            <div class="cta-half-glow" aria-hidden="true"></div>
+            <div class="cta-half-inner">
+              <span class="cta-eyebrow">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>START TODAY</span>
+              </span>
+
+              <h2 class="cta-left-title">
+                Your first lesson is a<br />
+                click away &mdash; or a seat<br />
+                in the <span class="cta-highlight">next batch.</span>
+              </h2>
+
+              <div class="cta-left-actions">
+                <a href="#courses" class="cta-btn-primary">
+                  <span>Explore courses</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <a href="https://wa.me/916354028076?text=Hi%2C%20I%20would%20like%20to%20ask%20about%20the%20next%20batch%20at%20Trading%20Arcade."
+                  target="_blank" rel="noopener noreferrer" class="cta-btn-outline">
+                  <svg class="cta-wa-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                    <path
+                      d="M9.5 9.2c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c.1.2 0 .4-.1.5l-.4.4c-.1.1-.2.3-.1.5.4.7 1.1 1.4 1.8 1.8.2.1.4 0 .5-.1l.4-.4c.1-.1.3-.2.5-.1l1.4.6c.3.1.3.3.3.4v.4c0 .2 0 .4-.4.6-.5.3-1.4.4-2.5 0-1.3-.5-2.7-1.9-3.2-3.2-.4-1.1-.3-2 0-2.5Z" />
+                  </svg>
+                  <span>Ask about the next batch</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Half (50%): Reference 2 Stats & CTA in Website Palette -->
+          <div class="cta-half cta-half-right">
+            <div class="cta-half-inner">
+              <h2 class="cta-right-title">
+                Ready To Learn Trading &amp;<br />
+                Become A <span class="cta-highlight">Profitable Trader?</span>
+              </h2>
+
+              <p class="cta-subtitle">
+                Join structured learners building real market confidence. Get guided access to core price-action,
+                options, and risk frameworks &mdash; no shortcuts, full clarity.
+              </p>
+
+              <div class="cta-stats-row">
+                <div class="cta-stat-item">
+                  <div class="cta-stat-value">1,200+</div>
+                  <div class="cta-stat-label">Members Joined</div>
+                </div>
+                <div class="cta-stat-item">
+                  <div class="cta-stat-value">50+</div>
+                  <div class="cta-stat-label">Structured Sessions</div>
+                </div>
+                <div class="cta-stat-item is-featured">
+                  <div class="cta-stat-value">100%</div>
+                  <div class="cta-stat-label">PRACTICAL FOCUS</div>
+                </div>
+              </div>
+
+              <a href="#contact" class="cta-btn-dark-full">
+                <span>Book free consultation</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+
+              <div class="cta-trust-row">
+                <span class="cta-trust-item">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>Beginner friendly</span>
+                </span>
+                <span class="cta-trust-item">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>No spam, ever</span>
+                </span>
+                <span class="cta-trust-item">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>Online &amp; Surat campus</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
+  <!-- Master Sticky-Reveal Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-video-bg" aria-hidden="true">
+      <video class="footer-bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="video/13b13b24fa57e21b61524cfda2f613fb_720w.mp4" type="video/mp4" />
+      </video>
+      <div class="footer-video-overlay"></div>
+    </div>
     <div class="footer-container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#home" class="footer-logo-link" aria-label="Trading Arcade Home">
-            <img src="img/logo.webp" alt="Trading Arcade" class="footer-logo" />
-          </a>
-          <p class="footer-tagline">
-            Financial education and training institute focused on structured
-            market learning, practical concepts, and disciplined decision-making.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-heading">Quick Links</h4>
-          <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#courses">Courses</a></li>
-            <li><a href="#learning-process">Learning Process</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-heading">Programs</h4>
-          <ul class="footer-links">
+      <!-- Footer Section 1: 4-Column Directory & Trust Grid -->
+      <div class="footer-dir-grid">
+        <!-- Column 1 -->
+        <div class="footer-dir-col">
+          <h3 class="footer-dir-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>Programs</span>
+          </h3>
+          <ul class="footer-dir-links">
             <li><a href="#courses">Trading In The Zone</a></li>
             <li><a href="#courses">GTF Options</a></li>
             <li><a href="#courses">Mastering Market Mindset</a></li>
             <li><a href="#courses">Algo Arcade</a></li>
+            <li><a href="#courses">Live Mentorship Batches</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h4 class="footer-heading">Branches &amp; Contact</h4>
-          <ul class="footer-links">
-            <li>Vesu &amp; Adajan, Surat</li>
-            <li>Gujarat, India</li>
-            <li>Online &amp; Offline Learning</li>
-            <li>
-              <a href="https://wa.me/916354028076" target="_blank" rel="noopener noreferrer">WhatsApp: +91 63540
-                28076</a>
-            </li>
+        <!-- Column 2 -->
+        <div class="footer-dir-col">
+          <h3 class="footer-dir-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span>Curriculum</span>
+          </h3>
+          <ul class="footer-dir-links">
+            <li><a href="#curriculum">Market Fundamentals</a></li>
+            <li><a href="#curriculum">Technical &amp; Price Action</a></li>
+            <li><a href="#curriculum">Derivatives &amp; Options Flow</a></li>
+            <li><a href="#curriculum">Risk Management</a></li>
+            <li><a href="#curriculum">Psychology &amp; AI Tools</a></li>
           </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-dir-col">
+          <h3 class="footer-dir-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+            <span>Institute</span>
+          </h3>
+          <ul class="footer-dir-links">
+            <li><a href="#about">The TradingArcade Mindset</a></li>
+            <li><a href="#learning-process">Our Learning Process</a></li>
+            <li><a href="#inside-arcade">Inside The Arcade</a></li>
+            <li><a href="#team">Leadership &amp; Mentors</a></li>
+            <li><a href="#contact" class="footer-highlight-link">Start Your Enrolment &#8599;</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Trust & Accreditation Card -->
+        <div class="footer-trust-badge-card">
+          <div class="footer-rating-row">
+            <div class="footer-stars" aria-label="4.9 out of 5 stars">
+              <span class="star-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+                  aria-hidden="true">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              <span class="star-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+                  aria-hidden="true">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              <span class="star-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+                  aria-hidden="true">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              <span class="star-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+                  aria-hidden="true">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              <span class="star-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+                  aria-hidden="true">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+            </div>
+            <span class="footer-rating-score">4.9 / 5.0</span>
+          </div>
+          <p class="footer-trust-summary">
+            Trusted by learners across Surat &amp; online cohorts for disciplined market clarity and live session
+            mentorship.
+          </p>
+          <div class="footer-pill-chips">
+            <div class="pill-chip">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>Structured Live Mentorship</span>
+            </div>
+            <div class="pill-chip">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="7" />
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+              </svg>
+              <span>Online &amp; Surat Campus</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <p class="footer-copy">&copy; 2026 TradingArcade. All rights reserved.</p>
-        <div class="footer-bottom-links">
-          <a href="https://tradingarcade.in/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy
-            Policy</a>
+      <!-- Footer Section 2: 3-Column Signature Row with Vertical Dividers -->
+      <div class="footer-sig-grid">
+        <!-- Left Column -->
+        <div class="footer-sig-col footer-sig-left">
+          <a href="#contact" class="footer-white-action">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Book Free Demo Session</span>
+          </a>
+
+          <ul class="footer-compact-links">
+            <li>
+              <a href="#home">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="#foundation">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span>Foundation</span>
+              </a>
+            </li>
+            <li>
+              <a href="#courses">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span>Courses</span>
+              </a>
+            </li>
+            <li>
+              <a href="#about">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span>About Us</span>
+              </a>
+            </li>
+            <li>
+              <a href="#faq">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span>FAQ</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span>Contact Us</span>
+              </a>
+            </li>
+          </ul>
         </div>
+
+        <!-- Center Column -->
+        <div class="footer-sig-col footer-sig-center">
+          <svg class="footer-gold-crest" width="54" height="58" viewBox="0 0 54 58" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="taBrandCrest" x1="0" y1="0" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#BAE6FD" />
+                <stop offset="50%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#0284C7" />
+              </linearGradient>
+            </defs>
+            <path d="M27 2L49 11V28C49 41.2 39.4 51.4 27 56C14.6 51.4 5 41.2 5 28V11L27 2Z" stroke="url(#taBrandCrest)"
+              stroke-width="2.4" fill="rgba(56,189,248,0.08)" />
+            <path d="M18 35V25M27 38V17M36 33V21" stroke="url(#taBrandCrest)" stroke-width="2.8"
+              stroke-linecap="round" />
+            <circle cx="18" cy="22" r="2.2" fill="#38BDF8" />
+            <circle cx="27" cy="14" r="2.2" fill="#BAE6FD" />
+            <circle cx="36" cy="18" r="2.2" fill="#38BDF8" />
+          </svg>
+          <div class="footer-brand-title">TRADINGARCADE</div>
+          <div class="footer-brand-motto">DISCIPLINE &middot; STRUCTURE &middot; CLARITY</div>
+          <p class="footer-brand-desc">
+            Financial education and training institute focused on structured market learning, practical concepts, and
+            disciplined decision-making.
+          </p>
+        </div>
+
+        <!-- Right Column -->
+        <div class="footer-sig-col footer-sig-right">
+          <div class="footer-social-row">
+            <a href="https://wa.me/916354028076" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+              aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
+            </a>
+            <a href="https://tradingarcade.in/" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+              aria-label="Website">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </a>
+            <a href="https://tradingarcade.in/about-us/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-btn" aria-label="Instagram &amp; Community">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="https://tradingarcade.in/contact-us/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-btn" aria-label="YouTube &amp; Media">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="footer-address-block">
+            <div class="footer-street">Vesu &amp; Adajan Campuses</div>
+            <div class="footer-city">Surat, Gujarat &middot; Online Nationwide</div>
+          </div>
+
+          <div class="footer-contact-links">
+            <a href="tel:+916354028076" class="footer-contact-item">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>+91 63540 28076</span>
+            </a>
+            <a href="mailto:info@tradingarcade.in" class="footer-contact-item">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>info@tradingarcade.in</span>
+            </a>
+          </div>
+
+          <a href="https://wa.me/916354028076?text=Hi%2C%20I%20would%20like%20to%20connect%20with%20TradingArcade."
+            target="_blank" rel="noopener noreferrer" class="footer-pill-contact-btn">
+            <span>Message on WhatsApp</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section 3: Sub-Footer Bottom Bar -->
+    <div class="sub-footer-bar">
+      <div class="footer-container">
+        <p class="footer-disclaimer">
+          Educational Disclaimer: TradingArcade is a financial education and training institute. All programs,
+          curriculum modules, and market sessions are designed strictly for educational learning and skill development,
+          and do not constitute investment or trading advisory services.
+        </p>
+        <div class="footer-bottom-row">
+          <p class="footer-copy">&copy; <span id="footerYear">2026</span> TradingArcade. All rights reserved.</p>
+          <div class="footer-legal-links">
+            <a href="https://tradingarcade.in/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy
+              Policy</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://tradingarcade.in/about-us/" target="_blank" rel="noopener noreferrer">Terms &amp; Academy
+              Info</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="#contact">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer Section 4: Giant Cropped Brand Watermark (Uniform Dim at Rest, Cyan Spotlight on Hover) -->
+    <div class="footer-mega-watermark" id="footerMegaWatermark" aria-hidden="true">
+      <div class="footer-mega-wrap">
+        <div class="footer-mega-text footer-mega-base">TRADING ARCADE</div>
+        <div class="footer-mega-text footer-mega-glow">TRADING ARCADE</div>
       </div>
     </div>
   </footer>
 
+  <!-- Floating Scroll-to-Top Button with Circular SVG Progress Ring -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg class="scroll-ring-svg" width="50" height="50" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="scroll-ring-track" cx="25" cy="25" r="22" fill="none" />
+      <circle class="scroll-ring-progress" id="scrollRingProgress" cx="25" cy="25" r="22" fill="none" />
+    </svg>
+    <svg class="scroll-top-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
   <script src="js/cursor-ring-field.js"></script>
   <script src="js/dynamic-grid.js"></script>
-  <script src="js/team-carousel.js"></script>
-  <script src="js/script.js"></script>
-  <script src="js/text-repel.js"></script>
+  <script src="js/mirror-flip.js"></script>
+  <script src="js/team-carousel.js?v=2"></script>
+  <script src="js/pixel-swarm-dropdown.js"></script>
+  <script src="js/script.js?v=2"></script>
+  <script src="js/text-repel.js?v=2"></script>
 </body>
 
 </html>

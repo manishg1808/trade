@@ -6,12 +6,15 @@
     ".programs-title",
     ".mindset-title",
     ".discover-title",
+    ".classroom-banner-title",
     ".journey-title",
     ".topics-title",
     ".arcade-title",
     ".team-title",
     ".faq-title",
     ".enquiry-title",
+    ".cta-left-title",
+    ".cta-right-title",
   ].join(", ");
 
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

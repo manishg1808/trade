@@ -167,9 +167,11 @@
     slots.push(slot);
     cards.push({ card, sheen, floater });
 
-    // Hovering any carousel card updates the left-side details immediately
-    card.addEventListener("pointerenter", () => {
-      if (!held) renderTeamInfo(i);
+    // Hovering any right-side carousel card brings that card forward smoothly (and syncs left details)
+    card.addEventListener("pointerenter", (e) => {
+      if (!held && e.pointerType !== "touch") {
+        activateCardOnHover(i, e.clientX, e.clientY);
+      }
     });
 
     card.addEventListener("pointermove", (e) => {
@@ -178,7 +180,9 @@
       st.ptX = clamp(((e.clientX - b.left) / Math.max(b.width, 1)) * 2 - 1, -1, 1);
       st.ptY = clamp(((e.clientY - b.top) / Math.max(b.height, 1)) * 2 - 1, -1, 1);
       st.on = true;
-      if (!held) renderTeamInfo(i);
+      if (!held && e.pointerType !== "touch") {
+        activateCardOnHover(i, e.clientX, e.clientY);
+      }
     });
 
     card.addEventListener("pointerout", (e) => {
@@ -242,11 +246,26 @@
 
   let turn = 0;
   let frontIndex = 0;
+  let targetIndex = 0;
+  let lastHoverX = -9999;
+  let lastHoverY = -9999;
+  let lastHoverAt = 0;
   let glideRaf = 0;
   let held = false;
   let drag = null;
 
   const wrapIndex = (t) => ((Math.round(t) % n) + n) % n;
+
+  function activateCardOnHover(idx, cx, cy) {
+    if (idx === targetIndex) return;
+    const now = performance.now();
+    const moved = Math.hypot(cx - lastHoverX, cy - lastHoverY);
+    if (moved < 16 && now - lastHoverAt < 650) return;
+    lastHoverX = cx;
+    lastHoverY = cy;
+    lastHoverAt = now;
+    stepToIndex(idx);
+  }
 
   function paint() {
     slots.forEach((el, i) => {
@@ -267,6 +286,7 @@
   }
 
   function glideTo(to) {
+    targetIndex = wrapIndex(to);
     cancelAnimationFrame(glideRaf);
     const from = turn;
     if (from === to) {
@@ -289,6 +309,7 @@
   }
 
   function stepToIndex(targetIdx) {
+    targetIndex = targetIdx;
     const at = Math.round(turn);
     let d = (((targetIdx - wrapIndex(at)) % n) + n) % n;
     if (d > n / 2) d -= n;
