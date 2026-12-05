@@ -35,87 +35,59 @@
     });
   }
 
-  // 1. Foundation (#about): image left + heading down + 4 cards mixed (left/right/up/zoom-in)
+  // 1. Foundation (#about): image left + unified text block right + staggered cards
   assignReveal("#about .foundation-image-wrap", "left", 0, 0);
-  assignReveal("#about .foundation-content .section-label", "down", 0, 40);
-  assignReveal("#about .foundation-title", "right", 0, 100);
-  assignReveal("#about .foundation-description", "up", 0, 160);
-  assignDirectionsList("#about .foundation-card", ["left-up", "right-up", "zoom-in", "up"], 85, 140);
+  assignReveal("#about .foundation-content", "right", 0, 80);
+  assignDirectionsList("#about .foundation-card", ["left-up", "right-up", "zoom-in", "up"], 75, 120);
 
-  // 2. Programs (#courses): header left/right + 4 program cards from alternating sides & inside-out
-  assignReveal("#courses .programs-header > div", "left", 0, 0);
-  assignReveal("#courses .programs-explore-link", "right", 0, 120);
-  assignDirectionsList("#courses .dgg-program-tile", ["left", "right", "up", "zoom-in"], 90, 60);
+  // 2. Programs (#courses): header block + 4 program cards from alternating sides & inside-out
+  assignReveal("#courses .programs-header", "down", 0, 0);
+  assignDirectionsList("#courses .dgg-program-tile", ["left", "right", "up", "zoom-in"], 85, 60);
 
-  // 3. Mindset (#mindset — sticky container stays clean; inner left/right cards animate cleanly)
-  assignReveal("#mindset .mindset-content .section-label", "down", 0, 0);
-  assignReveal("#mindset .mindset-title", "left", 0, 80);
-  assignReveal("#mindset .mindset-description", "up", 0, 160);
-  assignDirectionsList("#mindset .mindset-card", ["down", "right", "up"], 110, 100);
+  // 3. Mindset (#mindset — sticky container untouched; left block + 3 cards glide in cleanly)
+  assignReveal("#mindset .mindset-left", "left", 0, 0);
+  assignDirectionsList("#mindset .mindset-card", ["down", "right", "up"], 95, 80);
 
-  // 4. Discover (#discover): visual card zoom-out (outer -> inner) + content from right + staggered pills
+  // 4. Discover (#discover): visual card zoom-out + unified content block right + staggered pills
   assignReveal("#discover .discover-card", "zoom-out", 0, 0);
-  assignReveal("#discover .discover-content .section-label", "down", 0, 60);
-  assignReveal("#discover .discover-title", "right", 0, 120);
-  assignReveal("#discover .discover-text", "up", 0, 180);
-  assignDirectionsList("#discover .discover-pill", ["zoom-in", "right-up", "left-up", "up"], 75, 180);
-  assignReveal("#discover .btn-discover", "up", 0, 320);
+  assignReveal("#discover .discover-content", "right", 0, 80);
+  assignDirectionsList("#discover .discover-pill", ["zoom-in", "right-up", "left-up", "up"], 65, 120);
 
-  // 5. Classroom Batches (#classroom-batches): inner titles drop down / zoom in / rise up cleanly
-  assignReveal("#classroom-batches .classroom-showcase-eyebrow", "down", 0, 60);
-  assignReveal("#classroom-batches .classroom-banner-title", "zoom-in", 0, 140);
-  assignReveal("#classroom-batches .classroom-showcase-pill", "up", 0, 240);
+  // 5. Classroom Batches (#classroom-batches): centered overlay sequence
+  assignReveal("#classroom-batches .classroom-banner-title", "zoom-in", 0, 80);
+  assignReveal("#classroom-batches .classroom-showcase-pill", "up", 0, 180);
 
-  // 6. Curriculum Topics (#curriculum): content left + marquee stage from right zoom-out
-  assignReveal("#curriculum .topics-hero-content .section-label", "down", 0, 0);
-  assignReveal("#curriculum .topics-title", "left", 0, 80);
-  assignReveal("#curriculum .topics-hero-desc", "up", 55, 140);
-  assignReveal("#curriculum .topics-hero-actions", "zoom-in", 0, 240);
+  // 6. Curriculum Topics (#curriculum): left block + right marquee stage
+  assignReveal("#curriculum .topics-hero-content", "left", 0, 0);
   assignReveal("#curriculum .topics-marquee-stage", "right-up", 0, 100);
 
-  // 7. Learning Journey (#learning-process): sticky left content + scrollable right steps 1-to-5
-  assignReveal("#learning-process .journey-sticky-left .section-label", "down", 0, 0);
-  assignReveal("#learning-process .journey-title", "left", 0, 60);
-  assignReveal("#learning-process .journey-subtitle", "up", 0, 120);
-  assignReveal("#learning-process .journey-odometer", "zoom-in", 0, 180);
-  assignReveal("#learning-process .btn-discover", "up", 0, 240);
+  // 7. Learning Journey (#learning-process): sticky left inner block (sticky wrapper untouched) + scrollable right steps
+  assignReveal("#learning-process .journey-title", "left", 0, 40);
+  assignReveal("#learning-process .journey-odometer", "zoom-in", 0, 120);
   assignReveal("#learning-process .journey-step-row", "right", 75, 40);
 
-  // 8. Inside the Arcade (#inside-arcade): header down/left + WebGL carousel wrapper zoom-in + caption bar up
-  assignReveal("#inside-arcade .arcade-header .section-label", "down", 0, 0);
-  assignReveal("#inside-arcade .arcade-title", "left", 0, 80);
-  assignReveal("#inside-arcade .arcade-subtitle", "up", 0, 140);
+  // 8. Inside the Arcade (#inside-arcade): header down + WebGL carousel zoom-in + caption bar up
+  assignReveal("#inside-arcade .arcade-header", "down", 0, 0);
   assignReveal("#inside-arcade .arcade-mirror-stage", "zoom-in", 0, 80);
-  assignReveal("#inside-arcade .arcade-mirror-caption", "up", 0, 160);
+  assignReveal("#inside-arcade .arcade-mirror-caption", "up", 0, 140);
 
-  // 9. Meet the Team (#team): spotlight card left + turntable carousel wrapper right
-  assignReveal("#team .team-header .section-label", "down", 0, 0);
-  assignReveal("#team .team-title", "zoom-in", 0, 80);
-  assignReveal("#team .team-subtitle", "up", 0, 140);
+  // 9. Meet the Team (#team): header down + spotlight card left + turntable carousel right
+  assignReveal("#team .team-header", "down", 0, 0);
   assignReveal("#team .team-details", "left", 0, 80);
   assignReveal("#team .team-carousel-wrap", "right", 0, 140);
 
-  // 10. FAQ (#faq): left intro from left + staggered right/up accordion cards
-  assignReveal("#faq .faq-left .section-label", "down", 0, 0);
-  assignReveal("#faq .faq-title", "left", 0, 80);
-  assignReveal("#faq .faq-subtitle", "up", 0, 140);
-  assignReveal("#faq .faq-cta", "zoom-in", 0, 200);
-  assignDirectionsList("#faq .faq-item", ["right", "up"], 65, 60);
+  // 10. FAQ (#faq): left intro + staggered right/up accordion items
+  assignReveal("#faq .faq-left", "left", 0, 0);
+  assignDirectionsList("#faq .faq-item", ["right", "up"], 60, 40);
 
-  // 11. Enquiry (#contact): left info from left + right glass form card zoom-in from right
-  assignReveal("#contact .enquiry-left .section-label", "down", 0, 0);
-  assignReveal("#contact .enquiry-title", "left", 0, 80);
-  assignReveal("#contact .enquiry-subtitle", "up", 0, 140);
-  assignReveal("#contact .enquiry-actions", "up", 0, 200);
-  assignReveal("#contact .enquiry-form-card", "right-up", 0, 100);
+  // 11. Enquiry (#contact): left info + right glass form card
+  assignReveal("#contact .enquiry-left", "left", 0, 0);
+  assignReveal("#contact .enquiry-form-card", "right-up", 0, 90);
 
-  // 12. Start Today Split CTA (#start-today): left panel from left, right panel from right, 3 stat cards zoom-in
+  // 12. Start Today Split CTA (#start-today): left panel + right panel + 3 stat cards zoom-in
   assignReveal("#start-today .cta-half-left .cta-half-inner", "left", 0, 40);
-  assignReveal("#start-today .cta-half-right .cta-eyebrow, #start-today .cta-right-title", "right", 0, 60);
-  assignReveal("#start-today .cta-subtitle", "up", 0, 140);
-  assignReveal("#start-today .cta-stat-item", "zoom-in", 110, 140);
-  assignReveal("#start-today .cta-btn-dark-full", "up", 0, 260);
-  assignReveal("#start-today .cta-trust-row", "up", 0, 320);
+  assignReveal("#start-today .cta-half-right .cta-half-inner", "right", 0, 60);
+  assignReveal("#start-today .cta-stat-item", "zoom-in", 100, 120);
 
   const revealTargets = Array.from(document.querySelectorAll("[data-reveal]"));
 
