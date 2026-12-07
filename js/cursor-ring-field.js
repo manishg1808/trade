@@ -13,7 +13,7 @@
   const HANDOVER_LERP = 0.08;
   const CURSOR_JITTER = 0.01;
   const FOV = 40;
-  const DPR_CAP = 1.5;
+  const DPR_CAP = 1.25;
   const MAX_POINTS = 65536;
   const TAU = Math.PI * 2;
   const MAX_COLORS = 5;
@@ -21,7 +21,7 @@
 
   const config = {
     colors: ["#00FFDA", "#FF3D3D"],
-    density: 280,
+    density: 190,
     dotSize: 100,
     speed: 6,
     cameraDistance: 240,
@@ -613,8 +613,22 @@ void main(){
     turb: config.turbulence / 100,
   };
 
+  let fieldVisible = true;
+  let fieldRaf = 0;
+
+  function scheduleFieldFrame() {
+    if (!fieldRaf && fieldVisible && !document.hidden) {
+      fieldRaf = requestAnimationFrame(frame);
+    }
+  }
+
   function frame(now) {
-    requestAnimationFrame(frame);
+    fieldRaf = 0;
+    if (!fieldVisible || document.hidden) {
+      last = 0;
+      return;
+    }
+    scheduleFieldFrame();
     if (!count) return;
 
     const dtRaw = last ? (now - last) / 1000 : 1 / 60;
@@ -724,5 +738,32 @@ void main(){
     gl.drawArrays(gl.POINTS, 0, count);
   }
 
-  requestAnimationFrame(frame);
+  if ("IntersectionObserver" in window) {
+    const fieldIo = new IntersectionObserver(
+      (entries) => {
+        fieldVisible = entries.some((e) => e.isIntersecting);
+        if (fieldVisible) {
+          scheduleFieldFrame();
+        } else if (fieldRaf) {
+          cancelAnimationFrame(fieldRaf);
+          fieldRaf = 0;
+          last = 0;
+        }
+      },
+      { rootMargin: "160px 0px" }
+    );
+    fieldIo.observe(wrapper);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && fieldRaf) {
+      cancelAnimationFrame(fieldRaf);
+      fieldRaf = 0;
+      last = 0;
+    } else if (!document.hidden && fieldVisible) {
+      scheduleFieldFrame();
+    }
+  });
+
+  scheduleFieldFrame();
 })();

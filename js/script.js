@@ -70,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function startWordAnimation() {
+    document.querySelector(".hero-section")?.classList.add("is-ready");
     if (heroTitle) {
       heroTitle.classList.add("animate-in");
     }
@@ -98,17 +99,102 @@ document.addEventListener("DOMContentLoaded", () => {
     startWordAnimation();
   }
 
-  // Show glass navbar background after 90% of hero banner is scrolled
+  // Show glass navbar background after 90% of hero banner is scrolled + circular scroll progress + GPU classroom scale
   const heroSection = document.querySelector(".hero-section");
-  function handleHeaderScroll() {
-    if (!siteHeader) return;
-    const threshold = heroSection ? heroSection.offsetHeight * 0.9 : 500;
-    siteHeader.classList.toggle("scrolled", window.scrollY >= threshold);
-  }
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  const scrollRingProgress = document.getElementById("scrollRingProgress");
+  const classroomCard = document.getElementById("classroomShowcaseCard");
+  const RING_CIRCUMFERENCE = 138.2;
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-  handleHeaderScroll();
-  window.addEventListener("scroll", handleHeaderScroll, { passive: true });
-  window.addEventListener("resize", handleHeaderScroll, { passive: true });
+  let headerThreshold = 500;
+  let maxDocScroll = 1;
+  let vhCached = window.innerHeight || 800;
+  let prevScrolled = null;
+  let prevShowScrollTop = null;
+  let prevClassroomScale = "";
+  let prevClassroomInView = null;
+  let scrollFramePending = false;
+
+  const measureScrollMetrics = () => {
+    vhCached = window.innerHeight || 800;
+    headerThreshold = heroSection ? heroSection.offsetHeight * 0.9 : 500;
+    maxDocScroll = Math.max(1, document.documentElement.scrollHeight - vhCached);
+  };
+
+  const applyScrollUI = () => {
+    scrollFramePending = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+
+    if (siteHeader) {
+      const nextScrolled = scrollY >= headerThreshold;
+      if (nextScrolled !== prevScrolled) {
+        prevScrolled = nextScrolled;
+        siteHeader.classList.toggle("scrolled", nextScrolled);
+      }
+    }
+
+    if (scrollTopBtn && scrollRingProgress) {
+      const scrollFraction = Math.min(1, Math.max(0, scrollY / maxDocScroll));
+      const offset = RING_CIRCUMFERENCE - scrollFraction * RING_CIRCUMFERENCE;
+      scrollRingProgress.style.strokeDashoffset = offset.toFixed(2);
+      const showScrollTop = scrollY > 280;
+      if (showScrollTop !== prevShowScrollTop) {
+        prevShowScrollTop = showScrollTop;
+        scrollTopBtn.classList.toggle("is-visible", showScrollTop);
+        document.body.classList.toggle("has-scroll-top", showScrollTop);
+      }
+    }
+
+    if (classroomCard) {
+      if (reducedMotion || window.innerWidth <= 768) {
+        if (prevClassroomScale !== "none") {
+          prevClassroomScale = "none";
+          classroomCard.style.transform = "none";
+        }
+        if (prevClassroomInView !== true) {
+          prevClassroomInView = true;
+          classroomCard.classList.add("is-inview");
+        }
+      } else {
+        const rect = classroomCard.getBoundingClientRect();
+        const startTop = vhCached * 0.92;
+        const endTop = vhCached * 0.32;
+        const raw = (startTop - rect.top) / Math.max(1, startTop - endTop);
+        const t = Math.min(1, Math.max(0, raw));
+        const eased = 1 - Math.pow(1 - t, 2);
+        const targetScale = (0.88 + 0.12 * eased).toFixed(4);
+        if (targetScale !== prevClassroomScale) {
+          prevClassroomScale = targetScale;
+          classroomCard.style.transform = `translate3d(0, 0, 0) scale(${targetScale})`;
+        }
+        const nextInView = t >= 0.95;
+        if (nextInView !== prevClassroomInView) {
+          prevClassroomInView = nextInView;
+          classroomCard.classList.toggle("is-inview", nextInView);
+        }
+      }
+    }
+  };
+
+  const scheduleScrollUI = () => {
+    if (!scrollFramePending) {
+      scrollFramePending = true;
+      requestAnimationFrame(applyScrollUI);
+    }
+  };
+
+  measureScrollMetrics();
+  applyScrollUI();
+  window.addEventListener("scroll", scheduleScrollUI, { passive: true });
+  window.addEventListener("resize", () => {
+    measureScrollMetrics();
+    scheduleScrollUI();
+  }, { passive: true });
+  window.addEventListener("load", () => {
+    measureScrollMetrics();
+    scheduleScrollUI();
+  }, { once: true });
 
   // Toggle mobile navigation drawer
   if (menuToggle && mainNav) {
@@ -261,27 +347,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Ensure body has zero leftover margin when using native CSS sticky-reveal footer
   document.body.style.marginBottom = "0px";
 
-  // Floating Scroll-to-Top Button with Circular SVG Progress Ring
-  const scrollTopBtn = document.getElementById("scrollTopBtn");
-  const scrollRingProgress = document.getElementById("scrollRingProgress");
-  const RING_CIRCUMFERENCE = 138.2;
-
-  const updateScrollProgress = () => {
-    if (!scrollTopBtn || !scrollRingProgress) return;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const scrollFraction = Math.min(1, Math.max(0, scrollY / docHeight));
-    const offset = RING_CIRCUMFERENCE - scrollFraction * RING_CIRCUMFERENCE;
-    scrollRingProgress.style.strokeDashoffset = offset.toFixed(2);
-    const showScrollTop = scrollY > 280;
-    scrollTopBtn.classList.toggle("is-visible", showScrollTop);
-    document.body.classList.toggle("has-scroll-top", showScrollTop);
-  };
-
+  // Floating Scroll-to-Top Button click handler
   if (scrollTopBtn) {
-    updateScrollProgress();
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    window.addEventListener("resize", updateScrollProgress);
     scrollTopBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -331,42 +398,4 @@ document.addEventListener("DOMContentLoaded", () => {
       wm.classList.remove("is-hovered");
     });
   });
-
-  // Classroom Batches 16:9 Showcase Scroll Width Expansion (70% -> 90% on scroll)
-  const classroomCard = document.getElementById("classroomShowcaseCard");
-  if (classroomCard) {
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    let widthTicking = false;
-
-    const updateClassroomWidth = () => {
-      widthTicking = false;
-      if (reducedMotion || window.innerWidth <= 768) {
-        classroomCard.style.width = "90%";
-        classroomCard.classList.add("is-inview");
-        return;
-      }
-
-      const rect = classroomCard.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const startTop = vh * 0.92;
-      const endTop = vh * 0.32;
-      const raw = (startTop - rect.top) / Math.max(1, startTop - endTop);
-      const t = Math.min(1, Math.max(0, raw));
-      const eased = 1 - Math.pow(1 - t, 2);
-      const targetWidth = 70 + 20 * eased;
-      classroomCard.style.width = `${targetWidth.toFixed(2)}%`;
-      classroomCard.classList.toggle("is-inview", t >= 0.95);
-    };
-
-    const scheduleWidthUpdate = () => {
-      if (!widthTicking) {
-        widthTicking = true;
-        requestAnimationFrame(updateClassroomWidth);
-      }
-    };
-
-    updateClassroomWidth();
-    window.addEventListener("scroll", scheduleWidthUpdate, { passive: true });
-    window.addEventListener("resize", scheduleWidthUpdate);
-  }
 });

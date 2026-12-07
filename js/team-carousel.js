@@ -172,6 +172,7 @@
       if (!held && e.pointerType !== "touch") {
         activateCardOnHover(i, e.clientX, e.clientY);
       }
+      ensureSpringLoop();
     });
 
     card.addEventListener("pointermove", (e) => {
@@ -180,6 +181,7 @@
       st.ptX = clamp(((e.clientX - b.left) / Math.max(b.width, 1)) * 2 - 1, -1, 1);
       st.ptY = clamp(((e.clientY - b.top) / Math.max(b.height, 1)) * 2 - 1, -1, 1);
       st.on = true;
+      ensureSpringLoop();
       if (!held && e.pointerType !== "touch") {
         activateCardOnHover(i, e.clientX, e.clientY);
       }
@@ -189,11 +191,13 @@
       const to = e.relatedTarget;
       if (!to || !card.contains(to)) {
         cardStates[i].on = false;
+        ensureSpringLoop();
       }
     });
 
     card.addEventListener("pointercancel", () => {
       cardStates[i].on = false;
+      ensureSpringLoop();
     });
   });
 
@@ -389,10 +393,19 @@
     glideTo(Math.round(turn) + d);
   });
 
-  // Per-card spring tilt & sheen loop
+  // Per-card spring tilt & sheen loop (runs on demand only when cards are hovered/settling)
   let prevTime = 0;
+  let springRaf = 0;
+
+  function ensureSpringLoop() {
+    if (!springRaf) {
+      prevTime = 0;
+      springRaf = requestAnimationFrame(springLoop);
+    }
+  }
+
   function springLoop(now) {
-    requestAnimationFrame(springLoop);
+    springRaf = 0;
     const dt = prevTime ? clamp((now - prevTime) / 16.67, 0, 2.5) : 1;
     prevTime = now;
 
@@ -401,6 +414,7 @@
     const k = 0.08 + (50 / 100) * 0.16;
     const damp = 0.62 + (50 / 100) * 0.2;
     const decay = Math.pow(damp, dt);
+    let anyActive = false;
 
     cardStates.forEach((st, i) => {
       const live = st.on && !held;
@@ -416,6 +430,29 @@
       st.sy += st.vy * dt;
       st.lit += st.vLit * dt;
 
+      const moving =
+        live ||
+        Math.abs(st.sx) > 0.002 ||
+        Math.abs(st.sy) > 0.002 ||
+        Math.abs(st.lit) > 0.002 ||
+        Math.abs(st.vx) > 0.002 ||
+        Math.abs(st.vy) > 0.002;
+
+      const { card, sheen } = cards[i];
+
+      if (!moving) {
+        st.sx = 0;
+        st.sy = 0;
+        st.vx = 0;
+        st.vy = 0;
+        st.lit = 0;
+        st.vLit = 0;
+        if (card.style.transform) card.style.transform = "";
+        if (sheen.style.backgroundImage) sheen.style.backgroundImage = "";
+        return;
+      }
+
+      anyActive = true;
       const rx = -st.sy * maxAngle;
       const ry = st.sx * maxAngle;
       const px = ((st.sx + 1) / 2) * 100;
@@ -423,15 +460,19 @@
       const dark = deep * 0.5 * st.lit;
       const rim = deep * 0.16 * st.lit;
 
-      const { card, sheen } = cards[i];
       card.style.transform = `translateZ(${(-10 * deep * st.lit * fit).toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       sheen.style.backgroundImage = `radial-gradient(44% 36% at ${px.toFixed(1)}% ${py.toFixed(1)}%, rgba(9, 14, 28, ${dark.toFixed(3)}) 0%, rgba(9, 14, 28, 0) 100%), radial-gradient(54% 44% at ${(100 - px).toFixed(1)}% ${(100 - py).toFixed(1)}%, rgba(255, 255, 255, ${rim.toFixed(3)}) 0%, rgba(255, 255, 255, 0) 100%)`;
     });
+
+    if (anyActive) {
+      springRaf = requestAnimationFrame(springLoop);
+    } else {
+      prevTime = 0;
+    }
   }
 
   const ro = new ResizeObserver(updateSizing);
   ro.observe(stageHost);
   updateSizing();
   renderTeamInfo(0);
-  requestAnimationFrame(springLoop);
 })();

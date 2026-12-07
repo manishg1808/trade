@@ -37,57 +37,57 @@
 
   // 1. Foundation (#about): image left + unified text block right + staggered cards
   assignReveal("#about .foundation-image-wrap", "left", 0, 0);
-  assignReveal("#about .foundation-content", "right", 0, 80);
-  assignDirectionsList("#about .foundation-card", ["left-up", "right-up", "zoom-in", "up"], 75, 120);
+  assignReveal("#about .foundation-content", "right", 0, 40);
+  assignDirectionsList("#about .foundation-card", ["left-up", "right-up", "zoom-in", "up"], 40, 50);
 
   // 2. Programs (#courses): header block + 4 program cards from alternating sides & inside-out
   assignReveal("#courses .programs-header", "down", 0, 0);
-  assignDirectionsList("#courses .dgg-program-tile", ["left", "right", "up", "zoom-in"], 85, 60);
+  assignDirectionsList("#courses .dgg-program-tile", ["left", "right", "up", "zoom-in"], 45, 30);
 
-  // 3. Mindset (#mindset — sticky container untouched; left block + 3 cards glide in cleanly)
+  // 3. Mindset (#mindset): left block + 3 cards glide in cleanly
   assignReveal("#mindset .mindset-left", "left", 0, 0);
-  assignDirectionsList("#mindset .mindset-card", ["down", "right", "up"], 95, 80);
+  assignDirectionsList("#mindset .mindset-card", ["down", "right", "up"], 45, 40);
 
   // 4. Discover (#discover): visual card zoom-out + unified content block right + staggered pills
   assignReveal("#discover .discover-card", "zoom-out", 0, 0);
-  assignReveal("#discover .discover-content", "right", 0, 80);
-  assignDirectionsList("#discover .discover-pill", ["zoom-in", "right-up", "left-up", "up"], 65, 120);
+  assignReveal("#discover .discover-content", "right", 0, 40);
+  assignDirectionsList("#discover .discover-pill", ["zoom-in", "right-up", "left-up", "up"], 35, 50);
 
   // 5. Classroom Batches (#classroom-batches): centered overlay sequence
-  assignReveal("#classroom-batches .classroom-banner-title", "zoom-in", 0, 80);
-  assignReveal("#classroom-batches .classroom-showcase-pill", "up", 0, 180);
+  assignReveal("#classroom-batches .classroom-banner-title", "zoom-in", 0, 40);
+  assignReveal("#classroom-batches .classroom-showcase-pill", "up", 0, 80);
 
   // 6. Curriculum Topics (#curriculum): left block + right marquee stage
   assignReveal("#curriculum .topics-hero-content", "left", 0, 0);
-  assignReveal("#curriculum .topics-marquee-stage", "right-up", 0, 100);
+  assignReveal("#curriculum .topics-marquee-stage", "right-up", 0, 50);
 
   // 7. Learning Journey (#learning-process): sticky left inner block (sticky wrapper untouched) + scrollable right steps
-  assignReveal("#learning-process .journey-title", "left", 0, 40);
-  assignReveal("#learning-process .journey-odometer", "zoom-in", 0, 120);
-  assignReveal("#learning-process .journey-step-row", "right", 75, 40);
+  assignReveal("#learning-process .journey-title", "left", 0, 20);
+  assignReveal("#learning-process .journey-odometer", "zoom-in", 0, 60);
+  assignReveal("#learning-process .journey-step-row", "right", 40, 20);
 
-  // 8. Inside the Arcade (#inside-arcade): header down + WebGL carousel zoom-in + caption bar up
+  // 8. Inside the Arcade (#inside-arcade): header down + WebGL carousel fade (transform-free) + caption bar up
   assignReveal("#inside-arcade .arcade-header", "down", 0, 0);
-  assignReveal("#inside-arcade .arcade-mirror-stage", "zoom-in", 0, 80);
-  assignReveal("#inside-arcade .arcade-mirror-caption", "up", 0, 140);
+  assignReveal("#inside-arcade .arcade-mirror-stage", "fade", 0, 40);
+  assignReveal("#inside-arcade .arcade-mirror-caption", "up", 0, 70);
 
-  // 9. Meet the Team (#team): header down + spotlight card left + turntable carousel right
+  // 9. Meet the Team (#team): header down + spotlight card left + turntable carousel fade
   assignReveal("#team .team-header", "down", 0, 0);
-  assignReveal("#team .team-details", "left", 0, 80);
-  assignReveal("#team .team-carousel-wrap", "right", 0, 140);
+  assignReveal("#team .team-details", "left", 0, 40);
+  assignReveal("#team .team-carousel-wrap", "fade", 0, 70);
 
   // 10. FAQ (#faq): left intro + staggered right/up accordion items
   assignReveal("#faq .faq-left", "left", 0, 0);
-  assignDirectionsList("#faq .faq-item", ["right", "up"], 60, 40);
+  assignDirectionsList("#faq .faq-item", ["right", "up"], 35, 20);
 
   // 11. Enquiry (#contact): left info + right glass form card
   assignReveal("#contact .enquiry-left", "left", 0, 0);
-  assignReveal("#contact .enquiry-form-card", "right-up", 0, 90);
+  assignReveal("#contact .enquiry-form-card", "right-up", 0, 45);
 
   // 12. Start Today Split CTA (#start-today): left panel + right panel + 3 stat cards zoom-in
-  assignReveal("#start-today .cta-half-left .cta-half-inner", "left", 0, 40);
-  assignReveal("#start-today .cta-half-right .cta-half-inner", "right", 0, 60);
-  assignReveal("#start-today .cta-stat-item", "zoom-in", 100, 120);
+  assignReveal("#start-today .cta-half-left .cta-half-inner", "left", 0, 20);
+  assignReveal("#start-today .cta-half-right .cta-half-inner", "right", 0, 30);
+  assignReveal("#start-today .cta-stat-item", "zoom-in", 50, 60);
 
   const revealTargets = Array.from(document.querySelectorAll("[data-reveal]"));
 
@@ -97,7 +97,7 @@
 
     const delayStr = el.style.getPropertyValue("--reveal-delay") || "0ms";
     const delayMs = parseFloat(delayStr) || 0;
-    const settleAfter = delayMs + 840;
+    const settleAfter = delayMs + 560;
 
     setTimeout(() => {
       el.classList.add("is-settled");
@@ -106,6 +106,8 @@
   }
 
   if ("IntersectionObserver" in window) {
+    let pendingTargets = revealTargets.slice();
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -116,30 +118,30 @@
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -36px 0px",
+        threshold: 0,
+        rootMargin: "180px 0px 140px 0px",
       }
     );
 
     const vh = window.innerHeight || 800;
     const sweepVisible = () => {
       const h = window.innerHeight || 800;
-      let remaining = 0;
-      revealTargets.forEach((el) => {
-        if (el.classList.contains("is-revealed")) return;
+      pendingTargets = pendingTargets.filter((el) => {
+        if (el.classList.contains("is-revealed")) return false;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= h * 0.95) {
+        if (rect.top <= h + 140) {
           markRevealed(el);
           io.unobserve(el);
-        } else {
-          remaining++;
+          return false;
         }
+        return true;
       });
-      if (remaining === 0) {
+      if (pendingTargets.length === 0) {
         window.removeEventListener("scroll", onSweepScroll);
       }
     };
 
+    let sweepTimer = 0;
     let sweepTicking = false;
     function onSweepScroll() {
       if (!sweepTicking) {
@@ -149,18 +151,26 @@
           sweepVisible();
         });
       }
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(sweepVisible, 90);
     }
 
-    revealTargets.forEach((el) => {
+    pendingTargets = pendingTargets.filter((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top <= vh * 0.95) {
+      if (rect.top <= vh + 140) {
         requestAnimationFrame(() => markRevealed(el));
-      } else {
-        io.observe(el);
+        return false;
       }
+      io.observe(el);
+      return true;
     });
 
-    window.addEventListener("scroll", onSweepScroll, { passive: true });
+    if (pendingTargets.length > 0) {
+      window.addEventListener("scroll", onSweepScroll, { passive: true });
+      window.addEventListener("hashchange", () => setTimeout(sweepVisible, 60));
+      setTimeout(sweepVisible, 120);
+      setTimeout(sweepVisible, 600);
+    }
   } else {
     revealTargets.forEach(markRevealed);
   }
@@ -201,57 +211,120 @@
       }, delayMs);
     };
 
-    const statsRow = document.querySelector(".cta-stats-row");
-    if (statsRow) {
-      const vhNow = window.innerHeight || 800;
-      if (statsRow.getBoundingClientRect().top <= vhNow * 0.96) {
-        countEls.forEach((el, idx) => animateCount(el, idx * 140));
-      } else if ("IntersectionObserver" in window) {
-        const countObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
-                countEls.forEach((el, idx) => animateCount(el, idx * 140));
-                countObserver.disconnect();
-              }
-            });
-          },
-          { threshold: 0.16 }
-        );
-        countObserver.observe(statsRow);
-      } else {
-        countEls.forEach((el, idx) => animateCount(el, idx * 140));
+    const statsScopeEls = document.querySelectorAll("#stats .cta-stat-value, #start-today .cta-stat-value");
+    if (statsScopeEls.length > 0) {
+      const triggerCountEl = (el, delayMs) => {
+        if ("IntersectionObserver" in window) {
+          const vhNow = window.innerHeight || 800;
+          if (el.getBoundingClientRect().top <= vhNow * 0.96) {
+            animateCount(el, delayMs);
+            return;
+          }
+          const singleIo = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                  animateCount(el, delayMs);
+                  singleIo.disconnect();
+                }
+              });
+            },
+            { threshold: 0.16 }
+          );
+          singleIo.observe(el);
+        } else {
+          animateCount(el, delayMs);
+        }
+      };
+
+      document.querySelectorAll("#stats .stats-showcase-card").forEach((card, idx) => {
+        const valEl = card.querySelector("[data-count-target]");
+        if (valEl) triggerCountEl(valEl, idx * 120);
+      });
+
+      const ctaRow = document.querySelector("#start-today .cta-stats-row");
+      if (ctaRow) {
+        const ctaVals = Array.from(ctaRow.querySelectorAll("[data-count-target]"));
+        if ("IntersectionObserver" in window) {
+          const vhNow = window.innerHeight || 800;
+          if (ctaRow.getBoundingClientRect().top <= vhNow * 0.96) {
+            ctaVals.forEach((el, idx) => animateCount(el, idx * 140));
+          } else {
+            const countObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                    ctaVals.forEach((el, idx) => animateCount(el, idx * 140));
+                    countObserver.disconnect();
+                  }
+                });
+              },
+              { threshold: 0.16 }
+            );
+            countObserver.observe(ctaRow);
+          }
+        } else {
+          ctaVals.forEach((el, idx) => animateCount(el, idx * 140));
+        }
       }
     }
   }
 
+  // Cursor radial spotlight glow on #stats cards
+  document.querySelectorAll(".stats-showcase-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+      card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+    });
+  });
+
   // Smooth Parallax Depth on Hero Section (#home)
   const heroSection = document.getElementById("home");
   const heroBg = heroSection?.querySelector(".hero-bg");
-  const heroContainer = heroSection?.querySelector(".hero-container");
-  const heroCue = heroSection?.querySelector(".hero-scroll-cue");
+  const heroContainer = heroSection?.querySelector(".hero-shell");
+  const heroCue = heroSection?.querySelector(".hero-scroll-pill");
 
   if (heroSection && heroBg && heroContainer) {
     let parallaxTicking = false;
+    let heroH = Math.max(1, heroSection.offsetHeight);
+    let isCompact = window.innerWidth <= 768;
+    let heroSettledBeyond = false;
+
+    const measureHero = () => {
+      heroH = Math.max(1, heroSection.offsetHeight);
+      isCompact = window.innerWidth <= 768;
+      heroSettledBeyond = false;
+    };
 
     const applyHeroParallax = () => {
       parallaxTicking = false;
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      const heroH = Math.max(1, heroSection.offsetHeight);
 
       if (scrollY > heroH * 1.2) {
+        if (!heroSettledBeyond) {
+          heroSettledBeyond = true;
+          const clampedRatio = 1.15;
+          const bgShift = heroH * 1.15 * (isCompact ? 0.18 : 0.34);
+          const fgShift = -heroH * 1.15 * (isCompact ? 0.04 : 0.08);
+          const bgScale = 1 + clampedRatio * 0.06;
+          heroBg.style.transform = `translate3d(0, ${bgShift.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
+          heroContainer.style.transform = `translate3d(0, ${fgShift.toFixed(2)}px, 0)`;
+          heroContainer.style.opacity = "0.18";
+          if (heroCue) heroCue.style.opacity = "0";
+        }
         return;
       }
 
+      heroSettledBeyond = false;
       const ratio = Math.min(1.15, Math.max(0, scrollY / heroH));
-      const isCompact = window.innerWidth <= 768;
-      const bgShift = scrollY * (isCompact ? 0.22 : 0.42);
-      const fgShift = scrollY * (isCompact ? 0.08 : 0.16);
-      const bgScale = 1 + ratio * 0.08;
+      const bgShift = scrollY * (isCompact ? 0.18 : 0.34);
+      const fgShift = -scrollY * (isCompact ? 0.04 : 0.08);
+      const bgScale = 1 + ratio * 0.06;
 
       heroBg.style.transform = `translate3d(0, ${bgShift.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
       heroContainer.style.transform = `translate3d(0, ${fgShift.toFixed(2)}px, 0)`;
-      heroContainer.style.opacity = Math.max(0.14, 1 - ratio * 0.86).toFixed(3);
+      heroContainer.style.opacity = Math.max(0.18, 1 - ratio * 0.82).toFixed(3);
 
       if (heroCue) {
         heroCue.style.opacity = Math.max(0, 1 - ratio * 2.5).toFixed(3);
@@ -267,7 +340,10 @@
 
     applyHeroParallax();
     window.addEventListener("scroll", scheduleParallax, { passive: true });
-    window.addEventListener("resize", scheduleParallax, { passive: true });
+    window.addEventListener("resize", () => {
+      measureHero();
+      scheduleParallax();
+    }, { passive: true });
   }
 
   // Sticky Learning Process (#learning-process): Steps 1 -> 5 spotlight one by one on scroll
