@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=64" />
+  <link rel="stylesheet" href="css/style.css?v=74" />
 </head>
 
 <body>
@@ -735,26 +735,81 @@
       </div>
 
       <section class="classroom-showcase-section" id="classroom-batches" aria-label="TradingArcade Classroom Batches">
-        <div class="classroom-showcase-container">
+        <div class="classroom-sticky-stage" id="classroomStickyStage">
           <div class="classroom-showcase-card" id="classroomShowcaseCard">
             <div class="classroom-video-box">
               <video class="classroom-showcase-video" autoplay muted loop playsinline preload="auto">
                 <source src="video/website_banner_fullwidth_16x9.mp4" type="video/mp4" />
               </video>
-              <div class="classroom-showcase-scrim" aria-hidden="true"></div>
-              <div class="classroom-showcase-overlay">
+              <div class="classroom-showcase-scrim" id="classroomScrim" aria-hidden="true"></div>
+
+              <!-- Stage 1 Overlay: Centered Bold Display Intro -->
+              <div class="classroom-showcase-overlay" id="classroomStage1">
                 <span class="classroom-showcase-eyebrow">OFFLINE &amp; LIVE ACADEMY</span>
                 <h2 class="classroom-banner-title">Classroom batches</h2>
-                <a href="#contact" class="classroom-showcase-pill">
-                  <span>Join Next Batch &middot; Surat &amp; Online</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
               </div>
-            </div>
-            <div class="footer-mega-watermark classroom-mega-watermark" id="classroomMegaWatermark" aria-hidden="true">
-              <div class="footer-mega-wrap">
-                <div class="footer-mega-text footer-mega-base">TRADING ARCADE</div>
-                <div class="footer-mega-text footer-mega-glow">TRADING ARCADE</div>
+
+              <!-- Stage 2 Overlay: Revealed on Scroll After Full-Width Expansion -->
+              <div class="classroom-stage2" id="classroomStage2">
+                <div class="classroom-stage2-inner">
+                  <div class="classroom-stage2-left">
+                    <span class="classroom-live-tag">
+                      <span class="classroom-live-dot" aria-hidden="true"></span>
+                      <span>LIVE BATCH</span>
+                    </span>
+                    <h3 class="classroom-stage2-title">Classroom batches</h3>
+                    <p class="classroom-stage2-desc">
+                      Live, in-person sessions with real charts, structured setups, and direct feedback from your
+                      TradingArcade mentors. Limited seats per batch at Vesu &amp; Adajan.
+                    </p>
+                    <ul class="classroom-stage2-pills">
+                      <li>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span>Face-to-face mentoring</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span>Live market practice</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span>Structured basic to advanced</span>
+                      </li>
+                    </ul>
+                    <a href="https://wa.me/916354028076?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20TradingArcade%20classroom%20batches."
+                      target="_blank" rel="noopener noreferrer" class="classroom-stage2-cta">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                        <path
+                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.08c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z" />
+                      </svg>
+                      <span>Enquire on WhatsApp</span>
+                    </a>
+                  </div>
+
+                  <div class="classroom-stage2-cards">
+                    <figure class="classroom-photo-card is-left">
+                      <video autoplay muted loop playsinline preload="metadata" poster="img/trading-bg.jpg">
+                        <source src="video/website_banner_cinematic.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Mentors at the live chart board</figcaption>
+                    </figure>
+                    <figure class="classroom-photo-card is-right">
+                      <video autoplay muted loop playsinline preload="metadata" poster="img/program-2.jpg">
+                        <source src="video/gemini_generated_video_b9d983ae.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Students in a live session</figcaption>
+                    </figure>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1100,6 +1155,14 @@
           <button type="button" class="arcade-modal-close" id="arcadeModalClose"
             aria-label="Close video">&times;</button>
           <video id="arcadeModalVideo" class="arcade-modal-video" controls playsinline></video>
+          <div class="arcade-modal-empty" id="arcadeModalEmpty" hidden>
+            <span class="arcade-modal-empty-badge">VIDEO SLOT READY</span>
+            <h3 class="arcade-modal-empty-title" id="arcadeModalEmptyTitle">Media Placeholder</h3>
+            <p class="arcade-modal-empty-text">
+              Add your video path in <code>data-video-src=""</code> on this card in <code>index.html</code> to play your
+              recording here.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -1416,6 +1479,370 @@
                 </p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. As heard on (Sticky Scroll-Driven Horizontal Track — Empty Video/Photo Slots + Play Cursor) -->
+      <section class="sb-band sb-heard-section" id="as-heard-on">
+        <div class="sb-heard-sticky">
+          <div class="sb-container">
+            <div class="sb-heard-header-row">
+              <div class="sb-header">
+                <div class="section-label">
+                  <span class="label-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" y1="19" x2="12" y2="23" />
+                      <line x1="8" y1="23" x2="16" y2="23" />
+                    </svg>
+                  </span>
+                  <span>As heard on</span>
+                </div>
+                <h2 class="sb-sec-title">
+                  Candid talks. <span class="highlight">Zero script.</span>
+                </h2>
+                <p class="sb-subtitle">
+                  Long-form podcasts and honest market conversations on discipline, drawdowns, and building structured consistency.
+                </p>
+              </div>
+              <div class="sb-heard-progress" aria-hidden="true">
+                <span class="sb-heard-progress-label">Scroll through episodes</span>
+                <div class="sb-heard-progress-bar">
+                  <span class="sb-heard-progress-fill" id="sbHeardProgressFill"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-heard-viewport" id="sbHeardViewport" aria-label="Podcast episodes horizontal showcase">
+            <div class="sb-heard-track" id="sbHeardTrack">
+              <button type="button" class="sb-episode-card" data-cursor-label="Play" data-video-src=""
+                data-video-title="EP 01 · Process Over Prediction in Live Markets">
+                <div class="sb-empty-media">
+                  <span class="sb-media-pill">EP 01</span>
+                  <span class="sb-empty-hint">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="2" y="4" width="20" height="16" rx="3" />
+                      <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Video / Thumbnail Space</span>
+                  </span>
+                  <span class="sb-voice-duration">42:15</span>
+                </div>
+                <div class="sb-episode-body">
+                  <span class="sb-card-kicker">TRADINGARCADE PODCAST</span>
+                  <h3 class="sb-episode-title">Process Over Prediction in Live Markets</h3>
+                </div>
+              </button>
+
+              <button type="button" class="sb-episode-card" data-cursor-label="Play" data-video-src=""
+                data-video-title="EP 02 · Recovering Confidence After Early Drawdowns">
+                <div class="sb-empty-media">
+                  <span class="sb-media-pill">EP 02</span>
+                  <span class="sb-empty-hint">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="2" y="4" width="20" height="16" rx="3" />
+                      <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Video / Thumbnail Space</span>
+                  </span>
+                  <span class="sb-voice-duration">36:40</span>
+                </div>
+                <div class="sb-episode-body">
+                  <span class="sb-card-kicker">TRADER CONVERSATIONS</span>
+                  <h3 class="sb-episode-title">Recovering Discipline After Early Drawdowns</h3>
+                </div>
+              </button>
+
+              <button type="button" class="sb-episode-card" data-cursor-label="Play" data-video-src=""
+                data-video-title="EP 03 · Liquidity, Structure & Patient Execution">
+                <div class="sb-empty-media">
+                  <span class="sb-media-pill">EP 03</span>
+                  <span class="sb-empty-hint">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="2" y="4" width="20" height="16" rx="3" />
+                      <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Video / Thumbnail Space</span>
+                  </span>
+                  <span class="sb-voice-duration">51:10</span>
+                </div>
+                <div class="sb-episode-body">
+                  <span class="sb-card-kicker">ROUNDTABLE SESSION</span>
+                  <h3 class="sb-episode-title">Liquidity, Structure &amp; Patient Execution</h3>
+                </div>
+              </button>
+
+              <button type="button" class="sb-episode-card" data-cursor-label="Play" data-video-src=""
+                data-video-title="EP 04 · Why Position Sizing Protects Longevity">
+                <div class="sb-empty-media">
+                  <span class="sb-media-pill">EP 04</span>
+                  <span class="sb-empty-hint">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="2" y="4" width="20" height="16" rx="3" />
+                      <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Video / Thumbnail Space</span>
+                  </span>
+                  <span class="sb-voice-duration">29:50</span>
+                </div>
+                <div class="sb-episode-body">
+                  <span class="sb-card-kicker">RISK FRAMEWORK TALK</span>
+                  <h3 class="sb-episode-title">Why Position Sizing Protects Longevity</h3>
+                </div>
+              </button>
+
+              <a href="https://tradingarcade.in/" target="_blank" rel="noopener noreferrer" class="sb-episode-card"
+                data-cursor-label="Open">
+                <div class="sb-empty-media">
+                  <span class="sb-media-pill">EP 05 &middot; FEATURE</span>
+                  <span class="sb-empty-hint">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    <span>Photo / Cover Space</span>
+                  </span>
+                  <span class="sb-voice-duration">Watch Full &#8599;</span>
+                </div>
+                <div class="sb-episode-body">
+                  <span class="sb-card-kicker">EXTERNAL FEATURE</span>
+                  <h3 class="sb-episode-title">Building Surat's Offline Learning Desk</h3>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Student voices (Stockburner Portrait Reel Cards — Empty Video/Photo Slots + Play Cursor) -->
+      <section class="sb-band sb-voices-section" id="student-voices">
+        <div class="sb-container">
+          <div class="sb-header">
+            <div class="section-label">
+              <span class="label-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+              </span>
+              <span>Student voices</span>
+            </div>
+            <h2 class="sb-sec-title">
+              In their <span class="highlight">own words.</span>
+            </h2>
+            <p class="sb-subtitle">
+              Recorded reflections from Vesu, Adajan, and online learners on what changed after completing the program.
+            </p>
+          </div>
+
+          <div class="sb-voices-grid">
+            <button type="button" class="sb-voice-card" data-cursor-label="Play" data-video-src=""
+              data-video-title="Rohan Mehta · Price Action Track (Vesu Cohort)" aria-label="Play Rohan Mehta story">
+              <div class="sb-empty-portrait">
+                <span class="sb-media-pill">VESU COHORT</span>
+                <span class="sb-empty-hint">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="2" width="14" height="20" rx="3" />
+                    <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Reel Video / Photo Space</span>
+                </span>
+                <span class="sb-voice-duration">02:18</span>
+              </div>
+              <div class="sb-voice-body">
+                <p class="sb-voice-quote">
+                  &ldquo;Learning strict risk limits and structured market zones stopped my impulsive trades.&rdquo;
+                </p>
+                <div class="sb-voice-meta">
+                  <strong>Rohan Mehta</strong>
+                  <span>Price Action Track &middot; Surat</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="sb-voice-card" data-cursor-label="Play" data-video-src=""
+              data-video-title="Priya Desai · Options & Risk (Adajan Cohort)" aria-label="Play Priya Desai story">
+              <div class="sb-empty-portrait">
+                <span class="sb-media-pill">ADAJAN COHORT</span>
+                <span class="sb-empty-hint">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="2" width="14" height="20" rx="3" />
+                    <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Reel Video / Photo Space</span>
+                </span>
+                <span class="sb-voice-duration">03:05</span>
+              </div>
+              <div class="sb-voice-body">
+                <p class="sb-voice-quote">
+                  &ldquo;Live chart walkthroughs helped me connect structure and derivatives instead of guessing.&rdquo;
+                </p>
+                <div class="sb-voice-meta">
+                  <strong>Priya Desai</strong>
+                  <span>Options &amp; Derivatives &middot; Surat</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="sb-voice-card" data-cursor-label="Play" data-video-src=""
+              data-video-title="Karan Shah · Foundation Batch (Online)" aria-label="Play Karan Shah story">
+              <div class="sb-empty-portrait">
+                <span class="sb-media-pill">ONLINE BATCH</span>
+                <span class="sb-empty-hint">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="2" width="14" height="20" rx="3" />
+                    <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Reel Video / Photo Space</span>
+                </span>
+                <span class="sb-voice-duration">01:54</span>
+              </div>
+              <div class="sb-voice-body">
+                <p class="sb-voice-quote">
+                  &ldquo;Pre-market checklists and weekly mentor reviews brought consistency to my routine.&rdquo;
+                </p>
+                <div class="sb-voice-meta">
+                  <strong>Karan Shah</strong>
+                  <span>Foundation Cohort &middot; Online</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="sb-voice-card" data-cursor-label="Play" data-video-src=""
+              data-video-title="Ananya Patel · Advanced Structure Cohort" aria-label="Play Ananya Patel story">
+              <div class="sb-empty-portrait">
+                <span class="sb-media-pill">ADVANCED TRACK</span>
+                <span class="sb-empty-hint">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="2" width="14" height="20" rx="3" />
+                    <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Reel Video / Photo Space</span>
+                </span>
+                <span class="sb-voice-duration">02:42</span>
+              </div>
+              <div class="sb-voice-body">
+                <p class="sb-voice-quote">
+                  &ldquo;Journaling every session with honest mentor feedback completely transformed my patience.&rdquo;
+                </p>
+                <div class="sb-voice-meta">
+                  <strong>Ananya Patel</strong>
+                  <span>Structured Strategy &middot; Surat</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Community (Official Channels — Open Cursor) -->
+      <section class="sb-band sb-community-section" id="community">
+        <div class="sb-container">
+          <div class="sb-header">
+            <div class="section-label">
+              <span class="label-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </span>
+              <span>Community</span>
+            </div>
+            <h2 class="sb-sec-title">
+              Learn alongside <span class="highlight">disciplined peers.</span>
+            </h2>
+            <p class="sb-subtitle">
+              Follow TradingArcade's official channels for market structure notes, cohort announcements, and peer discussions.
+            </p>
+          </div>
+
+          <div class="sb-community-grid">
+            <a href="https://wa.me/916354028076?text=Hi%2C%20I%20would%20like%20to%20connect%20with%20TradingArcade%20community."
+              target="_blank" rel="noopener noreferrer" class="sb-link-card" data-cursor-label="Open">
+              <div class="sb-link-top">
+                <span class="sb-channel-icon is-wa" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                  </svg>
+                </span>
+                <span class="sb-arrow-badge" aria-hidden="true">&#8599;</span>
+              </div>
+              <span class="sb-card-kicker">WHATSAPP DESK</span>
+              <h3 class="sb-card-title">Direct Academic Desk</h3>
+              <p class="sb-card-desc">
+                Batch schedules, Vesu &amp; Adajan seat availability, and direct counselling guidance.
+              </p>
+              <span class="sb-handle-tag">+91 63540 28076</span>
+            </a>
+
+            <a href="https://tradingarcade.in/" target="_blank" rel="noopener noreferrer"
+              class="sb-link-card" data-cursor-label="Open">
+              <div class="sb-link-top">
+                <span class="sb-channel-icon is-yt" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="4" />
+                    <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="sb-arrow-badge" aria-hidden="true">&#8599;</span>
+              </div>
+              <span class="sb-card-kicker">YOUTUBE CHANNEL</span>
+              <h3 class="sb-card-title">Market Breakdowns</h3>
+              <p class="sb-card-desc">
+                Post-session structure recaps, price-action walkthroughs, and concept explainers.
+              </p>
+              <span class="sb-handle-tag">TradingArcade Official</span>
+            </a>
+
+            <a href="https://tradingarcade.in/about-us/" target="_blank" rel="noopener noreferrer"
+              class="sb-link-card" data-cursor-label="Open">
+              <div class="sb-link-top">
+                <span class="sb-channel-icon is-ig" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </span>
+                <span class="sb-arrow-badge" aria-hidden="true">&#8599;</span>
+              </div>
+              <span class="sb-card-kicker">INSTAGRAM</span>
+              <h3 class="sb-card-title">Daily Chart Notes</h3>
+              <p class="sb-card-desc">
+                Classroom snapshots, trading psychology reminders, and daily checklist habits.
+              </p>
+              <span class="sb-handle-tag">@tradingarcade.in</span>
+            </a>
+
+            <a href="#contact" class="sb-link-card" data-cursor-label="Open">
+              <div class="sb-link-top">
+                <span class="sb-channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+                <span class="sb-arrow-badge" aria-hidden="true">&#8599;</span>
+              </div>
+              <span class="sb-card-kicker">CAMPUS &amp; ONLINE</span>
+              <h3 class="sb-card-title">Surat Cohort Hub</h3>
+              <p class="sb-card-desc">
+                Join in-person peer review tables at Vesu &amp; Adajan or live online study cohorts.
+              </p>
+              <span class="sb-handle-tag">1,200+ Learners</span>
+            </a>
           </div>
         </div>
       </section>
@@ -2020,6 +2447,11 @@
     </svg>
   </button>
 
+  <!-- Magnetic Play / Open Cursor Pill -->
+  <div class="sb-cursor-pill" id="sbCursorPill" aria-hidden="true">
+    <span class="sb-cursor-label">Open</span>
+  </div>
+
   <!-- Floating Scroll-to-Top Button with Circular SVG Progress Ring -->
   <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
     <svg class="scroll-ring-svg" width="50" height="50" viewBox="0 0 50 50" aria-hidden="true">
@@ -2035,12 +2467,12 @@
 
   <script src="js/cursor-ring-field.js?v=2"></script>
   <script src="js/dynamic-grid.js"></script>
-  <script src="js/mirror-flip.js?v=2"></script>
+  <script src="js/mirror-flip.js?v=3"></script>
   <script src="js/team-carousel.js?v=5"></script>
   <script src="js/pixel-swarm-dropdown.js"></script>
-  <script src="js/scroll-effects.js?v=10"></script>
-  <script src="js/script.js?v=7"></script>
-  <script src="js/text-repel.js?v=2"></script>
+  <script src="js/scroll-effects.js?v=16"></script>
+  <script src="js/script.js?v=11"></script>
+  <script src="js/text-repel.js?v=3"></script>
 </body>
 
 </html>

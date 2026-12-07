@@ -12,6 +12,7 @@
     ".arcade-title",
     ".team-title",
     ".faq-title",
+    ".sb-sec-title",
     ".enquiry-title",
     ".cta-left-title",
     ".cta-right-title",

@@ -99,11 +99,14 @@ document.addEventListener("DOMContentLoaded", () => {
     startWordAnimation();
   }
 
-  // Show glass navbar background after 90% of hero banner is scrolled + circular scroll progress + GPU classroom scale
+  // Show glass navbar background after 90% of hero banner is scrolled + circular scroll progress + 2-Stage Classroom Cinema
   const heroSection = document.querySelector(".hero-section");
   const scrollTopBtn = document.getElementById("scrollTopBtn");
   const scrollRingProgress = document.getElementById("scrollRingProgress");
+  const classroomSection = document.getElementById("classroom-batches");
   const classroomCard = document.getElementById("classroomShowcaseCard");
+  const classroomStage1 = document.getElementById("classroomStage1");
+  const classroomStage2 = document.getElementById("classroomStage2");
   const RING_CIRCUMFERENCE = 138.2;
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -112,8 +115,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let vhCached = window.innerHeight || 800;
   let prevScrolled = null;
   let prevShowScrollTop = null;
-  let prevClassroomScale = "";
-  let prevClassroomInView = null;
+  let prevClassroomClip = "";
+  let prevClassroomStage2 = null;
   let scrollFramePending = false;
 
   const measureScrollMetrics = () => {
@@ -146,32 +149,57 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    if (classroomCard) {
-      if (reducedMotion || window.innerWidth <= 768) {
-        if (prevClassroomScale !== "none") {
-          prevClassroomScale = "none";
-          classroomCard.style.transform = "none";
-        }
-        if (prevClassroomInView !== true) {
-          prevClassroomInView = true;
-          classroomCard.classList.add("is-inview");
+    if (classroomSection && classroomCard) {
+      if (reducedMotion || window.innerWidth <= 900) {
+        if (prevClassroomClip !== "none") {
+          prevClassroomClip = "none";
+          prevClassroomStage2 = true;
+          classroomCard.style.clipPath = "none";
+          classroomCard.classList.add("is-stage2");
+          if (classroomStage1) {
+            classroomStage1.style.opacity = "";
+            classroomStage1.style.transform = "";
+          }
+          if (classroomStage2) {
+            classroomStage2.style.opacity = "";
+            classroomStage2.style.transform = "";
+            classroomStage2.classList.add("is-active");
+          }
         }
       } else {
-        const rect = classroomCard.getBoundingClientRect();
-        const startTop = vhCached * 0.92;
-        const endTop = vhCached * 0.32;
-        const raw = (startTop - rect.top) / Math.max(1, startTop - endTop);
-        const t = Math.min(1, Math.max(0, raw));
-        const eased = 1 - Math.pow(1 - t, 2);
-        const targetScale = (0.88 + 0.12 * eased).toFixed(4);
-        if (targetScale !== prevClassroomScale) {
-          prevClassroomScale = targetScale;
-          classroomCard.style.transform = `translate3d(0, 0, 0) scale(${targetScale})`;
+        const rect = classroomSection.getBoundingClientRect();
+        const runway = Math.max(1, classroomSection.offsetHeight - vhCached);
+        // Progress across section: -0.4 -> 0 expands inset to 100%, 0 -> 1 reveals Stage 2 inside pinned viewport
+        const expandProgress = Math.min(1, Math.max(0, (vhCached * 0.85 - rect.top) / (vhCached * 0.72)));
+        const eased = 1 - Math.pow(1 - expandProgress, 2);
+        const insetY = (8 * (1 - eased)).toFixed(2);
+        const insetX = (15 * (1 - eased)).toFixed(2);
+        const radius = (26 * (1 - eased)).toFixed(1);
+        const nextClip = `inset(${insetY}% ${insetX}% ${insetY}% ${insetX}% round ${radius}px)`;
+
+        if (nextClip !== prevClassroomClip) {
+          prevClassroomClip = nextClip;
+          classroomCard.style.clipPath = nextClip;
         }
-        const nextInView = t >= 0.95;
-        if (nextInView !== prevClassroomInView) {
-          prevClassroomInView = nextInView;
-          classroomCard.classList.toggle("is-inview", nextInView);
+
+        const pinProgress = Math.min(1, Math.max(0, -rect.top / runway));
+        const stage2T = Math.min(1, Math.max(0, (pinProgress - 0.12) / 0.42));
+        const stage1Opacity = Math.max(0, 1 - stage2T * 1.45);
+
+        if (classroomStage1) {
+          classroomStage1.style.opacity = stage1Opacity.toFixed(3);
+          classroomStage1.style.transform = `translate3d(0, ${(-stage2T * 28).toFixed(1)}px, 0)`;
+        }
+        if (classroomStage2) {
+          classroomStage2.style.opacity = stage2T.toFixed(3);
+          classroomStage2.style.transform = `translate3d(0, ${((1 - stage2T) * 32).toFixed(1)}px, 0)`;
+        }
+
+        const isStage2 = stage2T >= 0.45;
+        if (isStage2 !== prevClassroomStage2) {
+          prevClassroomStage2 = isStage2;
+          classroomCard.classList.toggle("is-stage2", isStage2);
+          classroomStage2?.classList.toggle("is-active", isStage2);
         }
       }
     }
@@ -398,4 +426,110 @@ document.addEventListener("DOMContentLoaded", () => {
       wm.classList.remove("is-hovered");
     });
   });
+
+  // Video Modal Triggers (As heard on + Student voices, supports ready empty slots too)
+  const modal = document.getElementById("arcadeVideoModal");
+  const modalVideo = document.getElementById("arcadeModalVideo");
+  const modalEmpty = document.getElementById("arcadeModalEmpty");
+  const modalEmptyTitle = document.getElementById("arcadeModalEmptyTitle");
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-video-src]");
+    if (!trigger || trigger.closest("#inside-arcade")) return;
+    if (!modal || !modalVideo) return;
+    e.preventDefault();
+
+    const src = (trigger.getAttribute("data-video-src") || "").trim();
+    const title = trigger.getAttribute("data-video-title") || "Session Video";
+
+    if (src) {
+      if (modalEmpty) modalEmpty.hidden = true;
+      modalVideo.hidden = false;
+      modalVideo.src = src;
+      modal.classList.add("is-open");
+      modalVideo.play().catch(() => { });
+    } else {
+      modalVideo.pause();
+      modalVideo.removeAttribute("src");
+      modalVideo.hidden = true;
+      if (modalEmptyTitle) modalEmptyTitle.textContent = title;
+      if (modalEmpty) modalEmpty.hidden = false;
+      modal.classList.add("is-open");
+    }
+  });
+
+  // Magnetic Custom Cursor Pill ("Play" on video cards, "Open" on link cards)
+  const cursorPill = document.getElementById("sbCursorPill");
+  const isFinePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+
+  if (cursorPill && isFinePointer) {
+    const labelSpan = cursorPill.querySelector(".sb-cursor-label");
+    let activeTarget = null;
+    let targetX = -120;
+    let targetY = -120;
+    let curX = -120;
+    let curY = -120;
+    let cursorVisible = false;
+    let cursorRaf = 0;
+
+    const tickCursor = () => {
+      cursorRaf = 0;
+      curX += (targetX - curX) * 0.24;
+      curY += (targetY - curY) * 0.24;
+      const scale = cursorVisible ? 1 : 0.45;
+      cursorPill.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${scale})`;
+
+      const dx = Math.abs(targetX - curX);
+      const dy = Math.abs(targetY - curY);
+      if (cursorVisible || dx > 0.6 || dy > 0.6) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      }
+    };
+
+    const ensureCursorRaf = () => {
+      if (!cursorRaf) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      }
+    };
+
+    const showCursor = (label, x, y) => {
+      if (!cursorVisible) {
+        curX = x;
+        curY = y;
+      }
+      targetX = x;
+      targetY = y;
+      if (labelSpan && labelSpan.textContent !== label) {
+        labelSpan.textContent = label;
+      }
+      cursorVisible = true;
+      cursorPill.classList.add("is-visible");
+      ensureCursorRaf();
+    };
+
+    const hideCursor = () => {
+      activeTarget = null;
+      if (!cursorVisible) return;
+      cursorVisible = false;
+      cursorPill.classList.remove("is-visible");
+      ensureCursorRaf();
+    };
+
+    document.addEventListener("pointermove", (e) => {
+      const hit = e.target.closest?.("[data-cursor-label]");
+      if (!hit || modal?.classList.contains("is-open")) {
+        if (activeTarget) hideCursor();
+        return;
+      }
+      activeTarget = hit;
+      const label = hit.getAttribute("data-cursor-label") || "Open";
+      showCursor(label, e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", hideCursor);
+    window.addEventListener("blur", hideCursor);
+    window.addEventListener("scroll", () => {
+      if (cursorVisible) hideCursor();
+    }, { passive: true });
+  }
 });

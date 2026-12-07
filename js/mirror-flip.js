@@ -449,6 +449,9 @@ void main() {
 
   function openVideoModal(src) {
     if (!modal || !modalVideo || !src) return;
+    const modalEmpty = document.getElementById("arcadeModalEmpty");
+    if (modalEmpty) modalEmpty.hidden = true;
+    modalVideo.hidden = false;
     modalVideo.src = src;
     modal.classList.add("is-open");
     modalVideo.play().catch(() => {});

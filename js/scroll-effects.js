@@ -53,9 +53,7 @@
   assignReveal("#discover .discover-content", "right", 0, 40);
   assignDirectionsList("#discover .discover-pill", ["zoom-in", "right-up", "left-up", "up"], 35, 50);
 
-  // 5. Classroom Batches (#classroom-batches): centered overlay sequence
-  assignReveal("#classroom-batches .classroom-banner-title", "zoom-in", 0, 40);
-  assignReveal("#classroom-batches .classroom-showcase-pill", "up", 0, 80);
+  // 5. Classroom Batches (#classroom-batches): scroll-driven 2-stage sticky cinema (handled directly in script.js)
 
   // 6. Curriculum Topics (#curriculum): left block + right marquee stage
   assignReveal("#curriculum .topics-hero-content", "left", 0, 0);
@@ -78,6 +76,14 @@
   // 10. FAQ (#faq): left intro + staggered right/up accordion items
   assignReveal("#faq .faq-left", "left", 0, 0);
   assignDirectionsList("#faq .faq-item", ["right", "up"], 35, 20);
+
+  // 10b. As heard on, Student voices, Community
+  assignReveal("#as-heard-on .sb-header", "down", 0, 0);
+  assignReveal("#as-heard-on .sb-heard-viewport", "fade", 0, 30);
+  assignReveal("#student-voices .sb-header", "down", 0, 0);
+  assignDirectionsList("#student-voices .sb-voice-card", ["left-up", "up", "up", "right-up"], 35, 20);
+  assignReveal("#community .sb-header", "down", 0, 0);
+  assignDirectionsList("#community .sb-link-card", ["left", "up", "up", "right"], 35, 20);
 
   // 11. Enquiry (#contact): left info + right glass form card
   assignReveal("#contact .enquiry-left", "left", 0, 0);
@@ -411,5 +417,77 @@
     setActiveStep(0);
     window.addEventListener("scroll", scheduleJourneyUpdate, { passive: true });
     window.addEventListener("resize", scheduleJourneyUpdate, { passive: true });
+  }
+
+  // Sticky Scroll-Driven Horizontal Runway for "As heard on" (#as-heard-on)
+  const heardSection = document.getElementById("as-heard-on");
+  const heardViewport = document.getElementById("sbHeardViewport");
+  const heardTrack = document.getElementById("sbHeardTrack");
+  const heardProgressFill = document.getElementById("sbHeardProgressFill");
+
+  if (heardSection && heardViewport && heardTrack) {
+    let maxScrollX = 0;
+    let runwayY = 0;
+    let heardTicking = false;
+    let lastTx = "";
+    let lastScale = "";
+
+    const measureHeard = () => {
+      if (window.innerWidth <= 900) {
+        maxScrollX = 0;
+        runwayY = 0;
+        heardSection.style.height = "";
+        heardTrack.style.transform = "";
+        lastTx = "";
+        return;
+      }
+
+      const trackWidth = heardTrack.scrollWidth;
+      const viewWidth = heardViewport.clientWidth;
+      maxScrollX = Math.max(0, trackWidth - viewWidth);
+
+      if (maxScrollX <= 0) {
+        runwayY = 0;
+        heardSection.style.height = "";
+        heardTrack.style.transform = "translate3d(0, 0, 0)";
+        return;
+      }
+
+      runwayY = Math.max(360, Math.round(maxScrollX));
+      heardSection.style.height = `${(window.innerHeight || 800) + runwayY}px`;
+      updateHeardScroll();
+    };
+
+    const updateHeardScroll = () => {
+      heardTicking = false;
+      if (window.innerWidth <= 900 || maxScrollX <= 0 || runwayY <= 0) return;
+
+      const rect = heardSection.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / runwayY));
+      const tx = -(progress * maxScrollX).toFixed(2);
+      const scaleVal = Math.max(0.08, progress).toFixed(4);
+
+      if (tx !== lastTx) {
+        lastTx = tx;
+        heardTrack.style.transform = `translate3d(${tx}px, 0, 0)`;
+      }
+
+      if (heardProgressFill && scaleVal !== lastScale) {
+        lastScale = scaleVal;
+        heardProgressFill.style.transform = `scaleX(${scaleVal})`;
+      }
+    };
+
+    const scheduleHeardScroll = () => {
+      if (!heardTicking) {
+        heardTicking = true;
+        requestAnimationFrame(updateHeardScroll);
+      }
+    };
+
+    measureHeard();
+    window.addEventListener("scroll", scheduleHeardScroll, { passive: true });
+    window.addEventListener("resize", measureHeard, { passive: true });
+    window.addEventListener("load", measureHeard, { once: true });
   }
 })();
