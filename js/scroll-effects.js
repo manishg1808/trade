@@ -71,10 +71,9 @@
   assignReveal("#inside-arcade .arcade-mirror-stage", "fade", 0, 40);
   assignReveal("#inside-arcade .arcade-mirror-caption", "up", 0, 70);
 
-  // 9. Meet the Team (#team): header down + spotlight card left + turntable carousel fade
+  // 9. Meet the Team (#team): header down + Stockburner-style expanding mentor accordion
   assignReveal("#team .team-header", "down", 0, 0);
-  assignReveal("#team .team-details", "left", 0, 40);
-  assignReveal("#team .team-carousel-wrap", "fade", 0, 70);
+  assignReveal("#team .mentor-accordion", "up", 0, 40);
 
   // 10. FAQ (#faq): left intro + staggered right/up accordion items
   assignReveal("#faq .faq-left", "left", 0, 0);
@@ -283,7 +282,6 @@
   const heroSection = document.getElementById("home");
   const heroBg = heroSection?.querySelector(".hero-bg");
   const heroContainer = heroSection?.querySelector(".hero-shell");
-  const heroCue = heroSection?.querySelector(".hero-scroll-pill");
 
   if (heroSection && heroBg && heroContainer) {
     let parallaxTicking = false;
@@ -311,7 +309,6 @@
           heroBg.style.transform = `translate3d(0, ${bgShift.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
           heroContainer.style.transform = `translate3d(0, ${fgShift.toFixed(2)}px, 0)`;
           heroContainer.style.opacity = "0.18";
-          if (heroCue) heroCue.style.opacity = "0";
         }
         return;
       }
@@ -325,10 +322,6 @@
       heroBg.style.transform = `translate3d(0, ${bgShift.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
       heroContainer.style.transform = `translate3d(0, ${fgShift.toFixed(2)}px, 0)`;
       heroContainer.style.opacity = Math.max(0.18, 1 - ratio * 0.82).toFixed(3);
-
-      if (heroCue) {
-        heroCue.style.opacity = Math.max(0, 1 - ratio * 2.5).toFixed(3);
-      }
     };
 
     const scheduleParallax = () => {

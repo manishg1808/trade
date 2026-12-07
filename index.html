@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=59" />
+  <link rel="stylesheet" href="css/style.css?v=64" />
 </head>
 
 <body>
@@ -185,12 +185,6 @@
             Classroom &amp; online batch in session
           </span>
           <span class="hero-status-center">Vesu &amp; Adajan &middot; Surat, Gujarat</span>
-          <a href="#stats" class="hero-scroll-pill" aria-label="Scroll down to academy stats">
-            <span class="hero-scroll-label">Scroll</span>
-            <span class="hero-scroll-mouse" aria-hidden="true">
-              <span class="hero-scroll-wheel"></span>
-            </span>
-          </a>
         </div>
       </div>
     </section>
@@ -1126,58 +1120,165 @@
             </div>
 
             <h2 class="team-title">
-              Learn with a team <span class="highlight">that cares.</span>
+              Learn from people who lead <span class="highlight">every day.</span>
             </h2>
 
             <p class="team-subtitle">
-              Meet the people behind TradingArcade. Bringing the learning
-              community together in Surat.
+              Meet the people behind TradingArcade &mdash; guiding learners with structured market context, classroom
+              standards, and disciplined mentorship in Surat and online.
             </p>
           </div>
 
-          <div class="team-layout">
-            <div class="team-details">
-              <div class="team-tabs" role="tablist" aria-label="Leadership team">
-                <button type="button" class="team-tab-btn is-active" role="tab" aria-selected="true">
-                  01 &middot; Founder
-                </button>
-                <button type="button" class="team-tab-btn" role="tab" aria-selected="false">
-                  02 &middot; CEO
-                </button>
-                <button type="button" class="team-tab-btn" role="tab" aria-selected="false">
-                  03 &middot; Co-Founder
-                </button>
+          <div class="mentor-accordion" id="mentorAccordion" role="region" aria-label="TradingArcade Mentors and Leadership">
+            <!-- 01 · Founder -->
+            <article class="mentor-card is-active" data-mentor-index="0" tabindex="0" aria-expanded="true">
+              <div class="mentor-photo-col">
+                <span class="mentor-role-pill">FOUNDER</span>
+                <img src="img/founder.webp" alt="TradingArcade Founder" class="mentor-photo" loading="lazy" />
+                <div class="mentor-photo-scrim" aria-hidden="true"></div>
+                <span class="mentor-vertical-name" aria-hidden="true">Founder &amp; Lead Strategist</span>
               </div>
-
-              <article class="team-spotlight-card" id="teamActivePanel">
-                <span class="team-role-tag" data-team-tag>01 &middot; FOUNDER</span>
-                <h3 class="team-spotlight-heading" data-team-heading>
-                  Structured Market Perspective
-                </h3>
-                <p class="team-spotlight-desc" data-team-desc>
-                  Shaping TradingArcade's core curriculum around market
-                  context, disciplined execution, and long-term thinking.
-                </p>
-                <div class="team-highlight-chips" data-team-pills>
-                  <span class="team-highlight-chip">Market Structure</span>
-                  <span class="team-highlight-chip">Risk-First Curriculum</span>
-                  <span class="team-highlight-chip">Surat HQ</span>
+              <div class="mentor-body-col">
+                <div class="mentor-body-inner">
+                  <div class="mentor-body-head">
+                    <h3 class="mentor-name">Founder &amp; Lead Strategist</h3>
+                    <p class="mentor-role-sub">Curriculum Architect &middot; Structured Market Perspective</p>
+                  </div>
+                  <ul class="mentor-creds">
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span>Market Structure &amp; Price-Action Frameworks</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span>Risk-First Curriculum &middot; TradingArcade Surat HQ</span>
+                    </li>
+                  </ul>
+                  <p class="mentor-bio">
+                    Shaping TradingArcade's core curriculum around market context, disciplined execution, and long-term
+                    thinking &mdash; helping learners move beyond guesswork to repeatable chart analysis.
+                  </p>
+                  <blockquote class="mentor-quote">
+                    Focuses on process over prediction, guiding every cohort through structured risk protection, clear
+                    setup logic, and emotional discipline under live market movement.
+                  </blockquote>
+                  <div class="mentor-chips">
+                    <span class="mentor-chip">Market Structure</span>
+                    <span class="mentor-chip">Risk-First Curriculum</span>
+                    <span class="mentor-chip">Trading Psychology</span>
+                    <span class="mentor-chip">Surat HQ</span>
+                  </div>
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <p class="team-hint">
-                Hover or swipe any card on the right to inspect each leader.
-              </p>
+            <!-- 02 · CEO -->
+            <article class="mentor-card" data-mentor-index="1" tabindex="0" aria-expanded="false">
+              <div class="mentor-photo-col">
+                <span class="mentor-role-pill">CEO</span>
+                <img src="img/ceo.webp" alt="TradingArcade CEO" class="mentor-photo" loading="lazy" />
+                <div class="mentor-photo-scrim" aria-hidden="true"></div>
+                <span class="mentor-vertical-name" aria-hidden="true">CEO &amp; Mentorship Lead</span>
+              </div>
+              <div class="mentor-body-col">
+                <div class="mentor-body-inner">
+                  <div class="mentor-body-head">
+                    <h3 class="mentor-name">CEO &amp; Mentorship Lead</h3>
+                    <p class="mentor-role-sub">Academic Standards &middot; Student-First Learning Experience</p>
+                  </div>
+                  <ul class="mentor-creds">
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span>Live Chart Walkthroughs &amp; Classroom Standards</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span>Structured Cohort Reviews &amp; Doubt Resolution</span>
+                    </li>
+                  </ul>
+                  <p class="mentor-bio">
+                    Driving practical classroom standards, live-market chart sessions, and consistent hands-on mentorship
+                    across every foundational, intermediate, and advanced batch.
+                  </p>
+                  <blockquote class="mentor-quote">
+                    Dedicated to clarity-first instruction, turning complex options, derivatives, and order-flow concepts
+                    into step-by-step daily execution habits.
+                  </blockquote>
+                  <div class="mentor-chips">
+                    <span class="mentor-chip">Live Sessions</span>
+                    <span class="mentor-chip">Academic Quality</span>
+                    <span class="mentor-chip">Practical Learning</span>
+                    <span class="mentor-chip">Mentor Reviews</span>
+                  </div>
+                </div>
+              </div>
+            </article>
 
-              <a href="#contact" class="btn-discover team-cta">
-                <span>Connect with Our Team</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-
-            <div class="team-carousel-wrap">
-              <div id="teamCarouselHost" class="team-carousel-host"></div>
-            </div>
+            <!-- 03 · Co-Founder -->
+            <article class="mentor-card" data-mentor-index="2" tabindex="0" aria-expanded="false">
+              <div class="mentor-photo-col">
+                <span class="mentor-role-pill">CO-FOUNDER</span>
+                <img src="img/co-founder.webp" alt="TradingArcade Co-Founder" class="mentor-photo" loading="lazy" />
+                <div class="mentor-photo-scrim" aria-hidden="true"></div>
+                <span class="mentor-vertical-name" aria-hidden="true">Co-Founder &amp; Community</span>
+              </div>
+              <div class="mentor-body-col">
+                <div class="mentor-body-inner">
+                  <div class="mentor-body-head">
+                    <h3 class="mentor-name">Co-Founder &amp; Community Lead</h3>
+                    <p class="mentor-role-sub">Vesu &amp; Adajan Campuses &middot; Online Cohorts</p>
+                  </div>
+                  <ul class="mentor-creds">
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span>Vesu &amp; Adajan Offline Campus Operations</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="9 12 11 14 15 10" />
+                      </svg>
+                      <span>Interactive Online Batches &amp; Peer Study Groups</span>
+                    </li>
+                  </ul>
+                  <p class="mentor-bio">
+                    Building an active, supportive trader community across our Vesu and Adajan campuses as well as
+                    nationwide interactive online cohorts.
+                  </p>
+                  <blockquote class="mentor-quote">
+                    Cultivates an accountable peer environment where learners review charts together, compare journaled
+                    decisions, and grow steadily alongside real mentors.
+                  </blockquote>
+                  <div class="mentor-chips">
+                    <span class="mentor-chip">Vesu &amp; Adajan</span>
+                    <span class="mentor-chip">Online Cohorts</span>
+                    <span class="mentor-chip">Peer Mentorship</span>
+                    <span class="mentor-chip">Community</span>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -1935,9 +2036,9 @@
   <script src="js/cursor-ring-field.js?v=2"></script>
   <script src="js/dynamic-grid.js"></script>
   <script src="js/mirror-flip.js?v=2"></script>
-  <script src="js/team-carousel.js?v=3"></script>
+  <script src="js/team-carousel.js?v=5"></script>
   <script src="js/pixel-swarm-dropdown.js"></script>
-  <script src="js/scroll-effects.js?v=8"></script>
+  <script src="js/scroll-effects.js?v=10"></script>
   <script src="js/script.js?v=7"></script>
   <script src="js/text-repel.js?v=2"></script>
 </body>
