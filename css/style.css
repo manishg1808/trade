@@ -2054,6 +2054,197 @@ section[id] {
   transform: translateX(3px);
 }
 
+/* Trading Arcade Academy Two-Ways Section */
+.academy-modes-section {
+  position: relative;
+  z-index: 2;
+  padding: 96px 24px 32px;
+}
+
+.academy-modes-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.academy-modes-header {
+  max-width: 680px;
+  margin-bottom: 42px;
+}
+
+.academy-modes-title {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  margin-bottom: 18px;
+}
+
+.academy-modes-title .highlight {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.academy-modes-subtitle {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: #475569;
+  max-width: 600px;
+}
+
+.academy-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.academy-mode-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.academy-mode-card:hover,
+.academy-mode-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(14, 165, 233, 0.42);
+  box-shadow: 0 16px 36px rgba(14, 165, 233, 0.12);
+  outline: none;
+}
+
+.academy-mode-content {
+  min-width: 0;
+}
+
+.academy-mode-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.academy-mode-num {
+  color: #0284c7;
+  font-variant-numeric: tabular-nums;
+}
+
+.academy-mode-tag {
+  color: #64748b;
+}
+
+.academy-mode-heading {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.academy-mode-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.03);
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.academy-mode-card:hover .academy-mode-arrow,
+.academy-mode-card:focus-visible .academy-mode-arrow {
+  transform: translateX(3px);
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #ffffff;
+}
+
+body.dark-mode .academy-modes-title {
+  color: #f8fafc;
+}
+
+body.dark-mode .academy-modes-title .highlight {
+  background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.dark-mode .academy-modes-subtitle {
+  color: rgba(248, 250, 252, 0.68);
+}
+
+body.dark-mode .academy-mode-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+body.dark-mode .academy-mode-card:hover,
+body.dark-mode .academy-mode-card:focus-visible {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .academy-mode-num {
+  color: #38bdf8;
+}
+
+body.dark-mode .academy-mode-tag {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+body.dark-mode .academy-mode-heading {
+  color: #ffffff;
+}
+
+body.dark-mode .academy-mode-arrow {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+body.dark-mode .academy-mode-card:hover .academy-mode-arrow,
+body.dark-mode .academy-mode-card:focus-visible .academy-mode-arrow {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #020617;
+}
+
+@media (max-width: 768px) {
+  .academy-modes-section {
+    padding: 68px 18px 20px;
+  }
+
+  .academy-modes-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .academy-mode-card {
+    padding: 20px 20px;
+  }
+}
+
 /* Classroom Batches 2-Stage Sticky Cinema Showcase (70% Inset -> 100% Full Width -> Live Batch Overlay) */
 /* Live Online Batches - Sticky Overlapping Cards Section */
 .olb-section {
