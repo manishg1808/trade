@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (classroomSection && classroomCard) {
-      if (reducedMotion || window.innerWidth <= 900) {
+      if (reducedMotion) {
         if (prevClassroomClip !== "none") {
           prevClassroomClip = "none";
           prevClassroomStage2 = true;
@@ -167,14 +167,15 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
       } else {
+        const isCompact = window.innerWidth <= 900;
         const rect = classroomSection.getBoundingClientRect();
         const runway = Math.max(1, classroomSection.offsetHeight - vhCached);
         // Progress across section: -0.4 -> 0 expands inset to 100%, 0 -> 1 reveals Stage 2 inside pinned viewport
         const expandProgress = Math.min(1, Math.max(0, (vhCached * 0.85 - rect.top) / (vhCached * 0.72)));
         const eased = 1 - Math.pow(1 - expandProgress, 2);
-        const insetY = (8 * (1 - eased)).toFixed(2);
-        const insetX = (15 * (1 - eased)).toFixed(2);
-        const radius = (26 * (1 - eased)).toFixed(1);
+        const insetY = ((isCompact ? 6 : 8) * (1 - eased)).toFixed(2);
+        const insetX = ((isCompact ? 7 : 15) * (1 - eased)).toFixed(2);
+        const radius = ((isCompact ? 20 : 26) * (1 - eased)).toFixed(1);
         const nextClip = `inset(${insetY}% ${insetX}% ${insetY}% ${insetX}% round ${radius}px)`;
 
         if (nextClip !== prevClassroomClip) {
@@ -185,14 +186,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const pinProgress = Math.min(1, Math.max(0, -rect.top / runway));
         const stage2T = Math.min(1, Math.max(0, (pinProgress - 0.12) / 0.42));
         const stage1Opacity = Math.max(0, 1 - stage2T * 1.45);
+        const shiftPx = isCompact ? 18 : 28;
+        const enterPx = isCompact ? 22 : 32;
 
         if (classroomStage1) {
           classroomStage1.style.opacity = stage1Opacity.toFixed(3);
-          classroomStage1.style.transform = `translate3d(0, ${(-stage2T * 28).toFixed(1)}px, 0)`;
+          classroomStage1.style.transform = `translate3d(0, ${(-stage2T * shiftPx).toFixed(1)}px, 0)`;
         }
         if (classroomStage2) {
           classroomStage2.style.opacity = stage2T.toFixed(3);
-          classroomStage2.style.transform = `translate3d(0, ${((1 - stage2T) * 32).toFixed(1)}px, 0)`;
+          classroomStage2.style.transform = `translate3d(0, ${((1 - stage2T) * enterPx).toFixed(1)}px, 0)`;
         }
 
         const isStage2 = stage2T >= 0.45;

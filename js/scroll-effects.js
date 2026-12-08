@@ -437,15 +437,7 @@
     let lastScale = "";
 
     const measureHeard = () => {
-      if (window.innerWidth <= 900) {
-        maxScrollX = 0;
-        runwayY = 0;
-        heardSection.style.height = "";
-        heardTrack.style.transform = "";
-        lastTx = "";
-        return;
-      }
-
+      const isCompact = window.innerWidth <= 900;
       const trackWidth = heardTrack.scrollWidth;
       const viewWidth = heardViewport.clientWidth;
       maxScrollX = Math.max(0, trackWidth - viewWidth);
@@ -457,14 +449,14 @@
         return;
       }
 
-      runwayY = Math.max(360, Math.round(maxScrollX));
+      runwayY = Math.max(320, Math.round(maxScrollX * (isCompact ? 0.72 : 1)));
       heardSection.style.height = `${(window.innerHeight || 800) + runwayY}px`;
       updateHeardScroll();
     };
 
     const updateHeardScroll = () => {
       heardTicking = false;
-      if (window.innerWidth <= 900 || maxScrollX <= 0 || runwayY <= 0) return;
+      if (maxScrollX <= 0 || runwayY <= 0) return;
 
       const rect = heardSection.getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, -rect.top / runwayY));
@@ -502,15 +494,9 @@
 
     const updateOlbStack = () => {
       olbTicking = false;
-      if (window.innerWidth <= 900) {
-        olbCards.forEach((card) => {
-          card.style.setProperty("--olb-scale", "1");
-          card.style.setProperty("--olb-dim", "0");
-        });
-        return;
-      }
-
+      const isCompact = window.innerWidth <= 900;
       const vh = window.innerHeight || 900;
+
       for (let i = 0; i < olbCards.length; i += 1) {
         const card = olbCards[i];
         const nextCard = olbCards[i + 1];
@@ -522,11 +508,11 @@
 
         const currentRect = card.getBoundingClientRect();
         const nextRect = nextCard.getBoundingClientRect();
-        const travelSpan = Math.max(vh * 0.45, 280);
+        const travelSpan = Math.max(vh * (isCompact ? 0.34 : 0.45), isCompact ? 220 : 280);
         const rawProgress = (currentRect.bottom - nextRect.top) / travelSpan;
         const clamped = Math.max(0, Math.min(1, rawProgress));
 
-        const scale = 1 - clamped * 0.042;
+        const scale = 1 - clamped * (isCompact ? 0.036 : 0.042);
         const dim = clamped * 0.14;
         card.style.setProperty("--olb-scale", scale.toFixed(4));
         card.style.setProperty("--olb-dim", dim.toFixed(4));
