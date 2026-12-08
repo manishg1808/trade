@@ -4923,6 +4923,7 @@ main {
   position: relative;
   z-index: 5;
   background-color: #f6f8fc;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
 }
 
 /* 1. Overlapping Curved 50/50 Split CTA Section (Shares Animated Light-Flow Canvas, Above Sticky Footer) */
@@ -5203,14 +5204,16 @@ main {
   flex-shrink: 0;
 }
 
-/* 2. Master Footer (Normal Flow Below Main to Prevent Sticky Compositor Bleed + Video BG) */
+/* 2. Master Footer (Sticky Curtain Reveal Behind Main + Video BG) */
 .site-footer {
   background: #0b192c;
   color: #cbd5e1;
-  padding: 96px 0 0;
-  position: relative;
-  z-index: 6;
+  padding: 72px 0 0;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 .footer-video-bg {
