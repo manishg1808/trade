@@ -6,6 +6,7 @@
     ".programs-title",
     ".mindset-title",
     ".discover-title",
+    ".olb-title",
     ".classroom-banner-title",
     ".journey-title",
     ".topics-title",

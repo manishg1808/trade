@@ -53,6 +53,10 @@
   assignReveal("#discover .discover-content", "right", 0, 40);
   assignDirectionsList("#discover .discover-pill", ["zoom-in", "right-up", "left-up", "up"], 35, 50);
 
+  // 4b. Live Online Batches (#live-online-batches): header only (avoid transforms on sticky cards)
+  assignReveal("#live-online-batches .olb-header-left", "left", 0, 0);
+  assignReveal("#live-online-batches .olb-live-pill", "right", 0, 60);
+
   // 5. Classroom Batches (#classroom-batches): scroll-driven 2-stage sticky cinema (handled directly in script.js)
 
   // 6. Curriculum Topics (#curriculum): left block + right marquee stage
@@ -489,5 +493,55 @@
     window.addEventListener("scroll", scheduleHeardScroll, { passive: true });
     window.addEventListener("resize", measureHeard, { passive: true });
     window.addEventListener("load", measureHeard, { once: true });
+  }
+
+  // 14. Live Online Batches (#live-online-batches): subtle depth scale & dim as cards overlap
+  const olbCards = Array.from(document.querySelectorAll("#olbStack .olb-card"));
+  if (olbCards.length > 1) {
+    let olbTicking = false;
+
+    const updateOlbStack = () => {
+      olbTicking = false;
+      if (window.innerWidth <= 900) {
+        olbCards.forEach((card) => {
+          card.style.setProperty("--olb-scale", "1");
+          card.style.setProperty("--olb-dim", "0");
+        });
+        return;
+      }
+
+      const vh = window.innerHeight || 900;
+      for (let i = 0; i < olbCards.length; i += 1) {
+        const card = olbCards[i];
+        const nextCard = olbCards[i + 1];
+        if (!nextCard) {
+          card.style.setProperty("--olb-scale", "1");
+          card.style.setProperty("--olb-dim", "0");
+          continue;
+        }
+
+        const currentRect = card.getBoundingClientRect();
+        const nextRect = nextCard.getBoundingClientRect();
+        const travelSpan = Math.max(vh * 0.45, 280);
+        const rawProgress = (currentRect.bottom - nextRect.top) / travelSpan;
+        const clamped = Math.max(0, Math.min(1, rawProgress));
+
+        const scale = 1 - clamped * 0.042;
+        const dim = clamped * 0.14;
+        card.style.setProperty("--olb-scale", scale.toFixed(4));
+        card.style.setProperty("--olb-dim", dim.toFixed(4));
+      }
+    };
+
+    const scheduleOlbStack = () => {
+      if (!olbTicking) {
+        olbTicking = true;
+        requestAnimationFrame(updateOlbStack);
+      }
+    };
+
+    updateOlbStack();
+    window.addEventListener("scroll", scheduleOlbStack, { passive: true });
+    window.addEventListener("resize", scheduleOlbStack, { passive: true });
   }
 })();
