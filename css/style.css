@@ -1195,7 +1195,7 @@ section[id] {
   background-color: #f6f8fc;
   color: #0f172a;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 36px 36px 0 0;
+  border-radius: 36px 36px 24px 24px;
   box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.22);
   margin-bottom: 0;
   overflow-x: clip;
@@ -4923,6 +4923,7 @@ main {
   position: relative;
   z-index: 5;
   background-color: #f6f8fc;
+  border-radius: 0 0 24px 24px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
 }
 
@@ -4932,12 +4933,15 @@ main {
   z-index: 1;
   width: 100%;
   background: transparent;
+  border-radius: 0 0 24px 24px;
 }
 
 .cta-white-card {
   width: 100%;
   background: transparent;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
 }
 
 .cta-split-grid {
