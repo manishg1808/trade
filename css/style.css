@@ -180,10 +180,10 @@ ul {
 }
 
 .header-container {
-  max-width: 1240px;
+  max-width: 1360px;
   height: var(--header-height);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -199,9 +199,9 @@ ul {
 }
 
 .site-header.scrolled .header-container {
-  max-width: 1080px;
+  max-width: 1240px;
   height: 62px;
-  padding: 0 22px;
+  padding: 0 26px;
   gap: 28px;
   background: rgba(8, 16, 30, 0.78);
   backdrop-filter: blur(10px) saturate(135%);
@@ -3851,7 +3851,7 @@ body.dark-mode .academy-mode-card:focus-visible .academy-mode-arrow {
 }
 
 .team-container {
-  max-width: 980px;
+  max-width: 1220px;
   margin: 0 auto;
 }
 
