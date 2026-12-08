@@ -113,16 +113,25 @@ document.addEventListener("DOMContentLoaded", () => {
   let headerThreshold = 500;
   let maxDocScroll = 1;
   let vhCached = window.innerHeight || 800;
+  let isCompactCached = window.innerWidth <= 900;
+  let classroomRunwayCached = 1;
   let prevScrolled = null;
   let prevShowScrollTop = null;
-  let prevClassroomClip = "";
+  let prevClassroomTransform = "";
+  let prevClassroomRadius = "";
   let prevClassroomStage2 = null;
+  let prevStage1Opacity = "";
+  let prevStage2Opacity = "";
   let scrollFramePending = false;
 
   const measureScrollMetrics = () => {
     vhCached = window.innerHeight || 800;
+    isCompactCached = window.innerWidth <= 900;
     headerThreshold = heroSection ? heroSection.offsetHeight * 0.9 : 500;
     maxDocScroll = Math.max(1, document.documentElement.scrollHeight - vhCached);
+    if (classroomSection) {
+      classroomRunwayCached = Math.max(1, classroomSection.offsetHeight - vhCached);
+    }
   };
 
   const applyScrollUI = () => {
@@ -151,10 +160,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (classroomSection && classroomCard) {
       if (reducedMotion) {
-        if (prevClassroomClip !== "none") {
-          prevClassroomClip = "none";
+        if (prevClassroomTransform !== "none") {
+          prevClassroomTransform = "none";
+          prevClassroomRadius = "0px";
           prevClassroomStage2 = true;
-          classroomCard.style.clipPath = "none";
+          classroomCard.style.transform = "none";
+          classroomCard.style.borderRadius = "0px";
           classroomCard.classList.add("is-stage2");
           if (classroomStage1) {
             classroomStage1.style.opacity = "";
@@ -167,34 +178,43 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
       } else {
-        const isCompact = window.innerWidth <= 900;
         const rect = classroomSection.getBoundingClientRect();
-        const runway = Math.max(1, classroomSection.offsetHeight - vhCached);
-        // Progress across section: -0.4 -> 0 expands inset to 100%, 0 -> 1 reveals Stage 2 inside pinned viewport
+        if (rect.bottom < -40 || rect.top > vhCached + 40) {
+          return;
+        }
+
         const expandProgress = Math.min(1, Math.max(0, (vhCached * 0.85 - rect.top) / (vhCached * 0.72)));
         const eased = 1 - Math.pow(1 - expandProgress, 2);
-        const insetY = ((isCompact ? 6 : 8) * (1 - eased)).toFixed(2);
-        const insetX = ((isCompact ? 7 : 15) * (1 - eased)).toFixed(2);
-        const radius = ((isCompact ? 20 : 26) * (1 - eased)).toFixed(1);
-        const nextClip = `inset(${insetY}% ${insetX}% ${insetY}% ${insetX}% round ${radius}px)`;
+        const minScale = isCompactCached ? 0.90 : 0.84;
+        const scale = (minScale + (1 - minScale) * eased).toFixed(4);
+        const radius = ((isCompactCached ? 20 : 26) * (1 - eased)).toFixed(1);
+        const nextTransform = `scale3d(${scale}, ${scale}, 1)`;
+        const nextRadius = `${radius}px`;
 
-        if (nextClip !== prevClassroomClip) {
-          prevClassroomClip = nextClip;
-          classroomCard.style.clipPath = nextClip;
+        if (nextTransform !== prevClassroomTransform) {
+          prevClassroomTransform = nextTransform;
+          classroomCard.style.transform = nextTransform;
+        }
+        if (nextRadius !== prevClassroomRadius) {
+          prevClassroomRadius = nextRadius;
+          classroomCard.style.borderRadius = nextRadius;
         }
 
-        const pinProgress = Math.min(1, Math.max(0, -rect.top / runway));
+        const pinProgress = Math.min(1, Math.max(0, -rect.top / classroomRunwayCached));
         const stage2T = Math.min(1, Math.max(0, (pinProgress - 0.12) / 0.42));
-        const stage1Opacity = Math.max(0, 1 - stage2T * 1.45);
-        const shiftPx = isCompact ? 18 : 28;
-        const enterPx = isCompact ? 22 : 32;
+        const stage1Opacity = Math.max(0, 1 - stage2T * 1.45).toFixed(3);
+        const stage2Opacity = stage2T.toFixed(3);
+        const shiftPx = isCompactCached ? 18 : 28;
+        const enterPx = isCompactCached ? 22 : 32;
 
-        if (classroomStage1) {
-          classroomStage1.style.opacity = stage1Opacity.toFixed(3);
+        if (classroomStage1 && stage1Opacity !== prevStage1Opacity) {
+          prevStage1Opacity = stage1Opacity;
+          classroomStage1.style.opacity = stage1Opacity;
           classroomStage1.style.transform = `translate3d(0, ${(-stage2T * shiftPx).toFixed(1)}px, 0)`;
         }
-        if (classroomStage2) {
-          classroomStage2.style.opacity = stage2T.toFixed(3);
+        if (classroomStage2 && stage2Opacity !== prevStage2Opacity) {
+          prevStage2Opacity = stage2Opacity;
+          classroomStage2.style.opacity = stage2Opacity;
           classroomStage2.style.transform = `translate3d(0, ${((1 - stage2T) * enterPx).toFixed(1)}px, 0)`;
         }
 
@@ -311,6 +331,31 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
+  // Pause off-screen autoplay videos so scroll stays 60fps across all sections
+  const lazyVideos = Array.from(
+    document.querySelectorAll(".sb-card-video, .classroom-showcase-video, .footer-bg-video")
+  );
+  if (lazyVideos.length > 0 && "IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            const p = vid.play();
+            if (p && typeof p.catch === "function") p.catch(() => { });
+          } else {
+            vid.pause();
+          }
+        });
+      },
+      { rootMargin: "160px 0px" }
+    );
+    lazyVideos.forEach((vid) => {
+      vid.pause();
+      videoObserver.observe(vid);
+    });
+  }
 
   // Infinite 2-banner-video crossfade loop for hero background
   const heroVideoA = document.getElementById("heroBgVideoA");

@@ -382,9 +382,14 @@
       }
     };
 
+    const journeyList = document.getElementById("journeyStepsList");
     const updateActiveJourneyStep = () => {
       journeyTicking = false;
       const vh = window.innerHeight || 800;
+      if (journeyList) {
+        const listRect = journeyList.getBoundingClientRect();
+        if (listRect.bottom < 0 || listRect.top > vh) return;
+      }
       const focusY = vh * 0.44;
       let bestIdx = activeIdx;
       let bestDist = Infinity;
@@ -459,6 +464,8 @@
       if (maxScrollX <= 0 || runwayY <= 0) return;
 
       const rect = heardSection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.bottom < -40 || rect.top > vh + 40) return;
       const progress = Math.min(1, Math.max(0, -rect.top / runwayY));
       const tx = -(progress * maxScrollX).toFixed(2);
       const scaleVal = Math.max(0.08, progress).toFixed(4);
@@ -488,6 +495,7 @@
   }
 
   // 14. Live Online Batches (#live-online-batches): subtle depth scale & dim as cards overlap
+  const olbStack = document.getElementById("olbStack");
   const olbCards = Array.from(document.querySelectorAll("#olbStack .olb-card"));
   if (olbCards.length > 1) {
     let olbTicking = false;
@@ -496,6 +504,10 @@
       olbTicking = false;
       const isCompact = window.innerWidth <= 900;
       const vh = window.innerHeight || 900;
+      if (olbStack) {
+        const stackRect = olbStack.getBoundingClientRect();
+        if (stackRect.bottom < -40 || stackRect.top > vh + 40) return;
+      }
 
       for (let i = 0; i < olbCards.length; i += 1) {
         const card = olbCards[i];

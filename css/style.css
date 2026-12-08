@@ -2338,8 +2338,9 @@ body.dark-mode .academy-mode-card:focus-visible .academy-mode-arrow {
     linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(246, 250, 255, 0.97) 58%, rgba(232, 244, 255, 0.97) 100%);
   border: 1px solid rgba(148, 163, 184, 0.28);
   box-shadow: 0 24px 56px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transform: scale(var(--olb-scale, 1));
+  transform: translate3d(0, 0, 0) scale(var(--olb-scale, 1));
   transform-origin: top center;
+  will-change: transform;
   overflow: hidden;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -2816,8 +2817,11 @@ body.dark-mode .academy-mode-card:focus-visible .academy-mode-arrow {
   margin: 0;
   overflow: hidden;
   background: #030711;
-  clip-path: inset(8% 15% 8% 15% round 26px);
-  will-change: clip-path;
+  border-radius: 26px;
+  transform: scale3d(0.84, 0.84, 1);
+  transform-origin: center center;
+  will-change: transform, border-radius;
+  contain: layout style paint;
 }
 
 .classroom-video-box {
@@ -2835,6 +2839,7 @@ body.dark-mode .academy-mode-card:focus-visible .academy-mode-arrow {
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: translateZ(0);
 }
 
 .classroom-showcase-scrim {
