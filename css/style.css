@@ -4426,6 +4426,16 @@ body.dark-mode .academy-mode-card:focus-visible .academy-mode-arrow {
   aspect-ratio: 4 / 5;
 }
 
+.sb-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
 .sb-empty-hint {
   display: inline-flex;
   flex-direction: column;
