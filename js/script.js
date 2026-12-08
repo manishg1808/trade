@@ -227,14 +227,46 @@ document.addEventListener("DOMContentLoaded", () => {
     scheduleScrollUI();
   }, { once: true });
 
+  const mobileNavClose = document.getElementById("mobileNavClose");
+
+  const closeMobileNav = () => {
+    if (!mainNav) return;
+    mainNav.classList.remove("open");
+    document.body.classList.remove("nav-open");
+    menuToggle?.classList.remove("active");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  };
+
   // Toggle mobile navigation drawer
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
       const isOpen = mainNav.classList.toggle("open");
+      document.body.classList.toggle("nav-open", isOpen);
       menuToggle.classList.toggle("active", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
   }
+
+  if (mobileNavClose) {
+    mobileNavClose.addEventListener("click", closeMobileNav);
+  }
+
+  // Close mobile nav when any navigation link or CTA inside it is clicked
+  if (mainNav) {
+    mainNav.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          closeMobileNav();
+        }
+      });
+    });
+  }
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && mainNav?.classList.contains("open")) {
+      closeMobileNav();
+    }
+  }, { passive: true });
 
   // Toggle COURSE dropdown (mobile drawer only; desktop uses Originkit Pixel Swarm Dropdown)
   if (courseDropdown && dropdownTrigger) {
@@ -262,9 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
       !mainNav.contains(event.target) &&
       !menuToggle.contains(event.target)
     ) {
-      mainNav.classList.remove("open");
-      menuToggle.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
+      closeMobileNav();
     }
   });
 
@@ -277,9 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (mainNav?.classList.contains("open")) {
-        mainNav.classList.remove("open");
-        menuToggle?.classList.remove("active");
-        menuToggle?.setAttribute("aria-expanded", "false");
+        closeMobileNav();
       }
     }
   });
